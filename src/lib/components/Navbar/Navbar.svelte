@@ -20,7 +20,7 @@
 	<div class="site-theme-toggle">
 		<Switch />
 	</div>
-	<div>
+	<div class="nav-links">
 		<a class="nav-link" class:active={$page.url.pathname.startsWith('/blog')} href="/blog">
 			Blog
 		</a>
@@ -33,6 +33,7 @@
 		<a class="nav-link" class:active={$page.url.pathname.startsWith('/contact')} href="/contact">
 			Contact
 		</a>
+		<a href="/contact" class="btn btn-primary nav-cta"> Get Started </a>
 	</div>
 </nav>
 
@@ -65,6 +66,12 @@
 		width: auto;
 	}
 
+	.nav-links {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+	}
+
 	.nav-link {
 		text-decoration: none;
 		font-size: 0.875rem;
@@ -76,6 +83,20 @@
 
 	.active {
 		border-bottom-color: var(--primary-color);
+	}
+
+	.nav-cta {
+		margin-left: 0.5rem;
+		padding: 0.75rem 1.5rem;
+		font-size: 0.875rem;
+		border-bottom: none;
+	}
+
+	/* Hide CTA on very small screens */
+	@media screen and (max-width: 640px) {
+		.nav-cta {
+			display: none;
+		}
 	}
 
 	@media screen and (min-width: 500px) {
@@ -94,6 +115,15 @@
 
 		.nav-link {
 			font-size: 1.125rem;
+		}
+
+		.nav-cta {
+			font-size: 1rem;
+			padding: 0.875rem 1.75rem;
+		}
+
+		.nav-links {
+			gap: 1rem;
 		}
 	}
 </style>
