@@ -1,4 +1,19 @@
-export function toPost(data: any): Post {
+interface PostData {
+	fields: {
+		title: string;
+		slug: string;
+		content: string;
+		coverPhoto: {
+			fields: {
+				file: {
+					url: string;
+				};
+			};
+		};
+	};
+}
+
+export function toPost(data: PostData): Post {
 	return {
 		title: data.fields.title,
 		slug: data.fields.slug,
@@ -6,8 +21,8 @@ export function toPost(data: any): Post {
 		coverPhoto: {
 			url: data.fields.coverPhoto.fields.file.url,
 			width: 533,
-			height: 200
-		}
+			height: 200,
+		},
 	};
 }
 

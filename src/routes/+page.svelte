@@ -1,33 +1,34 @@
 <script lang="ts">
 	import type { PageData } from './$types';
 	import Image from '$lib/components/Image/Image.svelte';
+	import ServiceCard from '$lib/components/Consulting/ServiceCard.svelte';
+	import CaseStudyCard from '$lib/components/Consulting/CaseStudyCard.svelte';
+	import ProcessTimeline from '$lib/components/Consulting/ProcessTimeline.svelte';
 
 	export let data: PageData;
 </script>
 
 <svelte:head>
-	<title>Andrew Kiernan - Senior Software Engineering Consultant</title>
+	<title>Andrew Kiernan - Staff Software Engineer</title>
 	<meta
 		name="description"
-		content="Senior Software Engineering Consultant specializing in React, TypeScript, and modern web architecture. Delivering measurable business results for startups and Fortune 500 companies."
+		content="Staff Software Engineer focused on React, TypeScript, and product-minded engineering. I build reliable web experiences and share what I learn along the way."
 	/>
 </svelte:head>
 
 <!-- Hero Section -->
 <section class="hero-section">
 	<div class="hero-content">
-		<span class="overline">Senior Software Engineering Consultant</span>
-		<h1 class="hero-headline">
-			I Build Scalable Web Applications That Drive Measurable Business Growth
-		</h1>
+		<span class="overline">Staff Software Engineer</span>
+		<h1 class="hero-headline">I Build Product-Focused Web Applications for Teams That Move Fast</h1>
 		<p class="hero-subhead lead">
-			Specialized in React, TypeScript, and modern web architecture. Trusted by venture-backed
-			startups and Fortune 500 companies to deliver high-impact engineering solutions.
+			I specialize in React, TypeScript, and pragmatic architecture. I care about shipping useful
+			features, keeping systems maintainable, and helping teams work better together.
 		</p>
 
 		<div class="cta-group">
-			<a href="/contact" class="btn btn-primary"> Schedule Free Consultation </a>
-			<a href="/projects" class="btn btn-secondary"> View Case Studies </a>
+			<a href="/projects" class="btn btn-primary"> View Projects </a>
+			<a href="/contact" class="btn btn-secondary"> Get in Touch </a>
 		</div>
 	</div>
 
@@ -43,44 +44,69 @@
 	</div>
 </section>
 
-<!-- About Preview -->
-<section class="about-preview">
-	<h2 class="section-title">Engineering Excellence Meets Business Impact</h2>
-	<p class="lead" style="max-width: 800px; margin: 0 auto;">
-		With 11+ years of experience building production applications with React and TypeScript,
-		I help organizations deliver software that doesn't just work—it drives measurable business outcomes.
-		From improving compliance workflows to optimizing performance, I focus on solutions that matter
-		to your bottom line.
+<!-- Services Overview -->
+<section class="services-section">
+	<h2 class="section-title">What I Focus On</h2>
+	<p class="section-subtitle lead">
+		Core areas where I spend most of my time: building product features, improving performance, and
+		helping teams raise the quality bar.
 	</p>
-	<div class="cta-group" style="margin-top: var(--space-4); justify-content: center;">
-		<a href="/resume" class="btn btn-ghost"> View Full Experience → </a>
+	<div class="services-grid">
+		{#each data.services as service}
+			<ServiceCard {...service} />
+		{/each}
 	</div>
 </section>
 
-<!-- Placeholder: Recent Blog Posts Section -->
-<section class="insights-preview">
-	<h2 class="section-title">Latest Insights</h2>
-	<p class="lead" style="text-align: center; color: var(--text-tertiary);">
-		📝 PLACEHOLDER: Add 3 recent blog post cards here
-		<br />
-		<span style="font-size: var(--text-sm);"
-			>Will display recent technical insights and thought leadership articles</span
-		>
+<!-- About Preview -->
+<section class="about-preview">
+	<h2 class="section-title">A Product Engineer at Heart</h2>
+	<p class="lead" style="max-width: 800px; margin: 0 auto;">
+		Over 11+ years, I've built production applications across startups and established companies. I
+		like solving messy problems, balancing speed with quality, and mentoring teams toward strong
+		engineering habits.
 	</p>
-	<div class="cta-group" style="margin-top: var(--space-4);">
-		<a href="/blog" class="btn btn-ghost"> View All Articles → </a>
+	<div class="cta-group" style="margin-top: var(--space-4); justify-content: center;">
+		<a href="/resume" class="btn btn-ghost"> View Experience → </a>
+	</div>
+</section>
+
+<!-- Featured Case Studies -->
+<section class="case-studies-section">
+	<h2 class="section-title">Recent Projects</h2>
+	<p class="section-subtitle lead">
+		A few things I've built, from production product work to side projects that sharpen my craft.
+	</p>
+	<div class="case-studies-grid">
+		{#each data.featuredCaseStudies as caseStudy}
+			<CaseStudyCard {...caseStudy} />
+		{/each}
+	</div>
+	<div class="cta-group" style="margin-top: var(--space-6); justify-content: center;">
+		<a href="/projects/" class="btn btn-secondary">View All Projects</a>
+	</div>
+</section>
+
+<!-- Process Timeline -->
+<section class="process-section">
+	<h2 class="section-title">How I Work</h2>
+	<p class="section-subtitle lead">
+		A simple approach I use to turn ideas into reliable, shippable software.
+	</p>
+	<div class="process-container">
+		<ProcessTimeline steps={data.consultingProcess} />
 	</div>
 </section>
 
 <!-- Final CTA -->
 <section class="final-cta">
 	<div class="cta-card">
-		<h2 style="margin-bottom: var(--space-3);">Ready to Discuss Your Project?</h2>
+		<h2 style="margin-bottom: var(--space-3);">Want to Connect?</h2>
 		<p class="lead" style="margin-bottom: var(--space-4);">
-			Let's talk about how I can help you build better software and achieve measurable results.
+			If you're building something interesting, I'd love to hear about it.
 		</p>
-		<a href="/contact" class="btn btn-primary"> Schedule Free 30-Minute Consultation </a>
-		<p class="cta-subtext">No commitment required • Response within 24 hours</p>
+		<a href="/contact" class="btn btn-primary"> Say Hello </a>
+		<p class="cta-subtext">Open to thoughtful conversations and collaborations</p>
 	</div>
 </section>
 
@@ -123,8 +149,8 @@
 		height: 200px;
 		border-radius: 50%;
 		overflow: hidden;
-		border: 4px solid var(--color-accent-500);
-		box-shadow: 0 8px 24px rgba(114, 159, 227, 0.2);
+		border: 2px solid var(--color-primary-300);
+		box-shadow: 0 0 0 1px var(--color-neutral-300);
 	}
 
 	.headshot-wrapper :global(.headshot-professional) {
@@ -143,8 +169,15 @@
 	/* Section Titles */
 	.section-title {
 		text-align: center;
-		margin-bottom: var(--space-6);
+		margin-bottom: var(--space-3);
 		color: var(--text-color);
+	}
+
+	.section-subtitle {
+		text-align: center;
+		margin: 0 auto var(--space-6);
+		max-width: 700px;
+		color: var(--text-secondary);
 	}
 
 	/* About Preview */
@@ -158,10 +191,36 @@
 		padding-right: var(--space-4);
 	}
 
-	/* Insights Preview */
-	.insights-preview {
+	/* Services Section */
+	.services-section {
 		padding: var(--space-12) 0;
-		text-align: center;
+	}
+
+	.services-grid {
+		display: grid;
+		gap: var(--space-6);
+		grid-template-columns: 1fr;
+	}
+
+	/* Case Studies Section */
+	.case-studies-section {
+		padding: var(--space-12) 0;
+	}
+
+	.case-studies-grid {
+		display: grid;
+		gap: var(--space-6);
+		grid-template-columns: 1fr;
+	}
+
+	/* Process Section */
+	.process-section {
+		padding: var(--space-12) 0;
+	}
+
+	.process-container {
+		max-width: 1200px;
+		margin: 0 auto;
 	}
 
 	/* Final CTA */
@@ -171,11 +230,11 @@
 
 	.cta-card {
 		background: var(--background-secondary);
-		border: 2px solid var(--color-accent-500);
+		border: 1px solid var(--color-neutral-300);
 		border-radius: 12px;
 		padding: var(--space-8);
 		text-align: center;
-		box-shadow: 0 4px 12px rgba(114, 159, 227, 0.15);
+		box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
 	}
 
 	.cta-subtext {
@@ -218,12 +277,24 @@
 			padding-left: var(--space-8);
 			padding-right: var(--space-8);
 		}
+
+		.services-grid {
+			grid-template-columns: repeat(2, 1fr);
+		}
+
+		.case-studies-grid {
+			grid-template-columns: repeat(2, 1fr);
+		}
 	}
 
 	@media screen and (min-width: 1024px) {
 		.about-preview {
 			margin-left: -10vw;
 			margin-right: -10vw;
+		}
+
+		.services-grid {
+			grid-template-columns: repeat(3, 1fr);
 		}
 	}
 </style>

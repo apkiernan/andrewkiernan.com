@@ -7,7 +7,8 @@
 </script>
 
 <svelte:head>
-	<title>{data.post.title}</title>
+	<title>{data.post.title} | Andrew Kiernan</title>
+	<meta name="description" content={data.post.description} />
 </svelte:head>
 
 <h1>{data.post.title}</h1>

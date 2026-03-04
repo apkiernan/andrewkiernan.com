@@ -1,10 +1,10 @@
 ---
 title: Remembering your FP-TS Task with async / await
-description: Check this shit out
-date_posted: '2023-10-13'
+description: How to use async/await and ESLint rules to catch forgotten fp-ts Task invocations in TypeScript
+date_posted: "2023-10-13"
 published: true
-slug: 'remembering-your-fp-ts-task-with-async-await'
-cover_photo: '/posts/absolutvision-82TpEld0_e4-unsplash.jpg'
+slug: "remembering-your-fp-ts-task-with-async-await"
+cover_photo: "/posts/absolutvision-82TpEld0_e4-unsplash.jpg"
 ---
 
 Functional programming as a paradigm has become very popular in the JavaScript/TypeScript community in recent years, with many libraries and frameworks borrowing from functional programming, such as with function purity and immutable values.
@@ -65,19 +65,19 @@ Then we can set up our `eslintrc.js` file. We need to specify that we are using 
 
 ```javascript
 module.exports = {
-	parser: '@typescript-eslint/parser',
-	plugins: ['@typescript-eslint'],
+	parser: "@typescript-eslint/parser",
+	plugins: ["@typescript-eslint"],
 	extends: [
-		'eslint:recommended',
-		'plugin:@typescript-eslint/eslint-recommended',
-		'plugin:@typescript-eslint/recommended-requiring-type-checking'
+		"eslint:recommended",
+		"plugin:@typescript-eslint/eslint-recommended",
+		"plugin:@typescript-eslint/recommended-requiring-type-checking",
 	],
 	parserOptions: {
 		tsconfigRootDir: __dirname,
-		project: ['./tsconfig.json'],
+		project: ["./tsconfig.json"],
 		ecmaVersion: 11,
-		sourceType: 'module'
-	}
+		sourceType: "module",
+	},
 };
 ```
 

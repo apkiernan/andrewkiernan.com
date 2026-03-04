@@ -1,7 +1,15 @@
+<svelte:head>
+	<title>Resume | Andrew Kiernan</title>
+	<meta
+		name="description"
+		content="Professional experience and resume of Andrew Kiernan, Staff Software Engineer with expertise in React, TypeScript, and modern web architecture."
+	/>
+</svelte:head>
+
 <div class="job-block">
 	<div class="job-header">
 		<a class="company-name" href="https://klaviyo.com"> Klaviyo </a>
-		<span>Febuary 2024 - February 2025</span>
+		<span>February 2024 - February 2025</span>
 	</div>
 	<div>
 		<em>Senior Software Engineer</em>

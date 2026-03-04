@@ -2,23 +2,32 @@
 	import '../app.css';
 	import Navbar from '$lib/components/Navbar/Navbar.svelte';
 	import Footer from '$lib/components/Footer/Footer.svelte';
-	import { onDestroy, onMount } from 'svelte';
+	import { onDestroy, onMount, type Snippet } from 'svelte';
 	import type { PageData } from './$types';
 	import { theme } from '$lib/theme/themeStore';
 	import type { Unsubscriber } from 'svelte/store';
 
-	export let data: PageData;
+	let { data, children }: { data: PageData; children: Snippet } = $props();
 
 	let unsub: Unsubscriber;
 
 	onMount(() => {
-		if (data.theme === 'light') {
-			theme.set('light');
-			document.body.classList.add('theme-light');
+		if (data.theme) {
+			theme.set(data.theme === 'dark' ? 'dark' : 'light');
 		} else {
-			theme.set('dark');
-			document.body.classList.add('theme-dark');
+			theme.initFromSystem();
 		}
+
+		// Apply initial class
+		const initialTheme =
+			data.theme === 'dark'
+				? 'dark'
+				: data.theme === 'light'
+					? 'light'
+					: window.matchMedia?.('(prefers-color-scheme: dark)').matches
+						? 'dark'
+						: 'light';
+		document.body.classList.add(initialTheme === 'dark' ? 'theme-dark' : 'theme-light');
 
 		unsub = theme.subscribe((t) => {
 			if (t === 'light') {
@@ -39,7 +48,7 @@
 <main>
 	<Navbar />
 	<div class="content">
-		<slot />
+		{@render children?.()}
 	</div>
 	<Footer />
 </main>

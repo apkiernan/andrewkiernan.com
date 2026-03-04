@@ -7,6 +7,10 @@
 
 <svelte:head>
 	<title>Blog | Andrew Kiernan</title>
+	<meta
+		name="description"
+		content="Technical articles on React, TypeScript, functional programming, and modern web development by Andrew Kiernan."
+	/>
 </svelte:head>
 
 {#each data.posts as post}

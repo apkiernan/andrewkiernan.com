@@ -1,5 +1,5 @@
-import { transformImage } from '$lib/transformImage';
-import type { PageServerLoad } from './$types';
+import { transformImage } from "$lib/transformImage";
+import type { PageServerLoad } from "./$types";
 
 export type GlobResult = {
 	default: { render: () => { html: string } };
@@ -14,7 +14,7 @@ export type GlobResult = {
 };
 
 export const load: PageServerLoad = async ({ fetch }) => {
-	const paths = import.meta.glob('/src/posts/*.md', { eager: true }) as Record<string, GlobResult>;
+	const paths = import.meta.glob("/src/posts/*.md", { eager: true }) as Record<string, GlobResult>;
 
 	const posts = [];
 
@@ -28,6 +28,6 @@ export const load: PageServerLoad = async ({ fetch }) => {
 	}
 
 	return {
-		posts
+		posts,
 	};
 };
