@@ -39,13 +39,9 @@
 		<a class="nav-link" class:active={$page.url.pathname.startsWith('/projects')} href="/projects">
 			Projects
 		</a>
-		<a class="nav-link" class:active={$page.url.pathname.startsWith('/resume')} href="/resume">
-			Resume
-		</a>
 		<a class="nav-link" class:active={$page.url.pathname.startsWith('/contact')} href="/contact">
 			Contact
 		</a>
-		<a href="/contact" class="btn btn-primary nav-cta"> Get in Touch </a>
 	</div>
 
 	<!-- Mobile hamburger -->
@@ -84,21 +80,12 @@
 		</a>
 		<a
 			class="mobile-link"
-			class:active={$page.url.pathname.startsWith('/resume')}
-			href="/resume"
-			on:click={closeMenu}
-		>
-			Resume
-		</a>
-		<a
-			class="mobile-link"
 			class:active={$page.url.pathname.startsWith('/contact')}
 			href="/contact"
 			on:click={closeMenu}
 		>
 			Contact
 		</a>
-		<a href="/contact" class="btn btn-primary mobile-cta" on:click={closeMenu}> Get in Touch </a>
 	</div>
 {/if}
 
@@ -149,13 +136,6 @@
 
 	.nav-link.active {
 		border-bottom-color: var(--primary-color);
-	}
-
-	.nav-cta {
-		margin-left: 0.5rem;
-		padding: 0.75rem 1.5rem;
-		font-size: 0.875rem;
-		border-bottom: none;
 	}
 
 	/* Hamburger button */
@@ -240,11 +220,6 @@
 		background: var(--color-primary-100);
 	}
 
-	.mobile-cta {
-		margin-top: var(--space-3);
-		text-align: center;
-	}
-
 	/* Desktop breakpoint */
 	@media screen and (min-width: 768px) {
 		.nav {
@@ -259,11 +234,6 @@
 
 		.nav-link {
 			font-size: 1.125rem;
-		}
-
-		.nav-cta {
-			font-size: 1rem;
-			padding: 0.875rem 1.75rem;
 		}
 
 		.hamburger {

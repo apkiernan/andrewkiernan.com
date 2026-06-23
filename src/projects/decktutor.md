@@ -1,21 +1,40 @@
 ---
 title: "DeckTutor"
 slug: "DeckTutor"
-cover_photo: "/projects/DeckTutor-Splash-Screen.png"
-order: 4
+screenshots:
+  - /projects/DeckTutor-Home.png
+  - /projects/DeckTutor-Collection.png
+  - /projects/DeckTutor-Deck.png
+order: 2
 tags:
+  - Go
+  - PostgreSQL
+  - SvelteKit
   - React Native
-  - Mobile
-  - API Integration
-links: []
+  - Expo
+  - OCR
+links:
+  - label: Live Site
+    url: https://decktutor.app
 ---
 
 ## Overview
 
-A Magic: The Gathering collection management tool that helps players track their card inventory and plan new deck purchases.
+DeckTutor unifies Magic: The Gathering collection tracking and deck building into a single platform. The workflow I wanted — "I like this decklist, what do I already own, and what's the cheapest way to finish it?" — was scattered across spreadsheets, deckbuilders, and shoebox inventory. DeckTutor closes that loop and layers an AI agent on top to build and upgrade decks using what's already in your collection.
 
 ## Key Features
 
-- **Collection Tracking**: Add and manage your Magic: The Gathering card collection
-- **Deck Comparison**: Compare a new deck list against your collection to see which cards you already own and which you still need to purchase
-- **Cost Optimization**: Quickly identify the most cost-effective way to complete a new deck
+- **Collection tracking**: Card-level inventory with set, language, condition, and foil tracking
+- **Deck comparison**: Paste any decklist and see ownership coverage plus the cheapest path to completing it
+- **AI deck assistant**: Chat-based agent that suggests upgrades, proposes budget swaps, or builds decks from scratch using what you already own
+- **Mobile card scanner**: Live-frame OCR on iOS and Android to add cards to your collection by pointing your camera at them
+
+## Architecture
+
+- **API**: Go service backed by PostgreSQL
+- **Web**: SvelteKit app for collection and deck management
+- **Mobile**: React Native + Expo app focused on scanning and on-the-go browsing
+
+## Status
+
+Landing page is live at [decktutor.app](https://decktutor.app) with a coming-soon signup. The core platform runs in production for my own use while I iterate on the AI agent and finish the mobile scanner — public launch is next.

@@ -19,6 +19,10 @@
 		better teams. If you'd like to connect, collaborate, or just chat about what you're working on,
 		reach out.
 	</p>
+	<p class="availability">
+		I'm also open to occasional advisory work and select side projects — if you have something
+		interesting in mind, I'd love to hear about it.
+	</p>
 
 	<div class="contact-cards">
 		<a href="mailto:apkiernan@gmail.com" class="contact-card">
@@ -74,7 +78,13 @@
 	}
 
 	.contact-page .lead {
-		margin-bottom: var(--space-8);
+		margin-bottom: var(--space-3);
+	}
+
+	.availability {
+		font-size: var(--text-base);
+		color: var(--text-secondary);
+		margin: 0 0 var(--space-8);
 	}
 
 	.contact-cards {

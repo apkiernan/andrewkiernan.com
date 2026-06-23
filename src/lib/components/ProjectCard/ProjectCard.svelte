@@ -1,44 +1,32 @@
 <script lang="ts">
 	/**
-	 * CaseStudyCard Component
-	 * Displays a case study/project card with cover image, metrics, and tags
+	 * ProjectCard Component
+	 * Displays a project with cover image, highlights, and tags.
 	 */
 	import Image from '$lib/components/Image/Image.svelte';
-	import type { Metric } from '$lib/types/consulting';
+	import type { Highlight } from '$lib/types/projects';
 
 	export let slug: string;
 	export let title: string;
-	export let client: string;
 	export let description: string;
 	export let coverImage: string;
 	export let coverImagePlaceholder: string;
 	export let tags: string[] = [];
-	export let metrics: Metric[] = [];
-	export let readTime: string = '5 min read';
+	export let highlights: Highlight[] = [];
 </script>
 
-<article class="case-study-card">
-	<a href="/projects/" class="card-link" data-case-study={slug}>
+<article class="project-card">
+	<a href="/projects/#{slug}" class="card-link">
 		<div class="cover-image-wrapper">
-			<Image
-				src={coverImage}
-				placeholder={coverImagePlaceholder}
-				alt={`${title} - ${client}`}
-				class="cover-image"
-			/>
+			<Image src={coverImage} placeholder={coverImagePlaceholder} alt={title} class="cover-image" />
 			<div class="image-overlay">
-				<span class="read-more">View Case Study →</span>
+				<span class="view-label">View Project →</span>
 			</div>
 		</div>
 
 		<div class="card-content">
-			<div class="card-header">
-				<span class="client-label">{client}</span>
-				<span class="read-time">{readTime}</span>
-			</div>
-
-			<h3 class="case-study-title">{title}</h3>
-			<p class="case-study-description">{description}</p>
+			<h3 class="project-title">{title}</h3>
+			<p class="project-description">{description}</p>
 
 			{#if tags.length > 0}
 				<div class="tags">
@@ -48,14 +36,14 @@
 				</div>
 			{/if}
 
-			{#if metrics.length > 0}
-				<div class="metrics-preview">
-					{#each metrics.slice(0, 3) as metric}
-						<div class="metric-compact">
-							<span class="metric-value" class:trend-up={metric.trend === 'up'}>
-								{metric.value}
+			{#if highlights.length > 0}
+				<div class="highlights">
+					{#each highlights.slice(0, 3) as highlight}
+						<div class="highlight">
+							<span class="highlight-value" class:trend-up={highlight.trend === 'up'}>
+								{highlight.value}
 							</span>
-							<span class="metric-label">{metric.label}</span>
+							<span class="highlight-label">{highlight.label}</span>
 						</div>
 					{/each}
 				</div>
@@ -65,7 +53,7 @@
 </article>
 
 <style>
-	.case-study-card {
+	.project-card {
 		background: var(--background-color);
 		border: 1px solid var(--color-neutral-300);
 		border-radius: 12px;
@@ -77,7 +65,7 @@
 		box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
 	}
 
-	.case-study-card:hover {
+	.project-card:hover {
 		transform: translateY(-2px);
 		box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
 		border-color: var(--color-primary-500);
@@ -109,7 +97,7 @@
 		transition: transform 0.3s ease;
 	}
 
-	.case-study-card:hover .cover-image-wrapper :global(.cover-image) {
+	.project-card:hover .cover-image-wrapper :global(.cover-image) {
 		transform: scale(1.05);
 	}
 
@@ -128,11 +116,11 @@
 		padding: var(--space-3);
 	}
 
-	.case-study-card:hover .image-overlay {
+	.project-card:hover .image-overlay {
 		opacity: 1;
 	}
 
-	.read-more {
+	.view-label {
 		color: white;
 		font-weight: 600;
 		font-size: var(--text-base);
@@ -146,27 +134,7 @@
 		flex-grow: 1;
 	}
 
-	.card-header {
-		display: flex;
-		justify-content: space-between;
-		align-items: center;
-		gap: var(--space-2);
-	}
-
-	.client-label {
-		font-size: var(--text-xs);
-		font-weight: 600;
-		text-transform: uppercase;
-		letter-spacing: var(--tracking-wide);
-		color: var(--color-accent-500);
-	}
-
-	.read-time {
-		font-size: var(--text-xs);
-		color: var(--text-tertiary);
-	}
-
-	.case-study-title {
+	.project-title {
 		font-size: var(--text-xl);
 		font-weight: 600;
 		color: var(--text-color);
@@ -174,7 +142,7 @@
 		line-height: var(--leading-tight);
 	}
 
-	.case-study-description {
+	.project-description {
 		font-size: var(--text-sm);
 		color: var(--text-secondary);
 		line-height: var(--leading-normal);
@@ -197,7 +165,7 @@
 		font-weight: 500;
 	}
 
-	.metrics-preview {
+	.highlights {
 		display: grid;
 		grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
 		gap: var(--space-3);
@@ -205,24 +173,24 @@
 		border-top: 1px solid var(--color-neutral-300);
 	}
 
-	.metric-compact {
+	.highlight {
 		display: flex;
 		flex-direction: column;
 		gap: 4px;
 	}
 
-	.metric-value {
+	.highlight-value {
 		font-size: var(--text-lg);
 		font-weight: 700;
 		color: var(--text-color);
 		line-height: 1;
 	}
 
-	.metric-value.trend-up {
+	.highlight-value.trend-up {
 		color: var(--color-success-600);
 	}
 
-	.metric-label {
+	.highlight-label {
 		font-size: var(--text-xs);
 		color: var(--text-tertiary);
 		text-transform: uppercase;
@@ -235,11 +203,11 @@
 			padding: var(--space-3);
 		}
 
-		.case-study-title {
+		.project-title {
 			font-size: var(--text-lg);
 		}
 
-		.metrics-preview {
+		.highlights {
 			grid-template-columns: repeat(3, 1fr);
 		}
 	}

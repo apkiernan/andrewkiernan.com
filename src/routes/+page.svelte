@@ -1,9 +1,7 @@
 <script lang="ts">
 	import type { PageData } from './$types';
 	import Image from '$lib/components/Image/Image.svelte';
-	import ServiceCard from '$lib/components/Consulting/ServiceCard.svelte';
-	import CaseStudyCard from '$lib/components/Consulting/CaseStudyCard.svelte';
-	import ProcessTimeline from '$lib/components/Consulting/ProcessTimeline.svelte';
+	import ProjectCard from '$lib/components/ProjectCard/ProjectCard.svelte';
 
 	export let data: PageData;
 </script>
@@ -12,7 +10,7 @@
 	<title>Andrew Kiernan - Staff Software Engineer</title>
 	<meta
 		name="description"
-		content="Staff Software Engineer focused on React, TypeScript, and product-minded engineering. I build reliable web experiences and share what I learn along the way."
+		content="Andrew Kiernan is a staff software engineer who builds and writes about the web with React, TypeScript, and Go."
 	/>
 </svelte:head>
 
@@ -20,15 +18,15 @@
 <section class="hero-section">
 	<div class="hero-content">
 		<span class="overline">Staff Software Engineer</span>
-		<h1 class="hero-headline">I Build Product-Focused Web Applications for Teams That Move Fast</h1>
+		<h1 class="hero-headline">I build and write about the web.</h1>
 		<p class="hero-subhead lead">
-			I specialize in React, TypeScript, and pragmatic architecture. I care about shipping useful
-			features, keeping systems maintainable, and helping teams work better together.
+			I care about shipping useful product, keeping systems maintainable, and helping teams build
+			strong engineering habits. Most of my work lives in React, TypeScript, and Go.
 		</p>
 
 		<div class="cta-group">
-			<a href="/projects" class="btn btn-primary"> View Projects </a>
-			<a href="/contact" class="btn btn-secondary"> Get in Touch </a>
+			<a href="/projects/" class="btn btn-primary"> View Projects </a>
+			<a href="/blog/" class="btn btn-secondary"> Read the Blog </a>
 		</div>
 	</div>
 
@@ -44,20 +42,6 @@
 	</div>
 </section>
 
-<!-- Services Overview -->
-<section class="services-section">
-	<h2 class="section-title">What I Focus On</h2>
-	<p class="section-subtitle lead">
-		Core areas where I spend most of my time: building product features, improving performance, and
-		helping teams raise the quality bar.
-	</p>
-	<div class="services-grid">
-		{#each data.services as service}
-			<ServiceCard {...service} />
-		{/each}
-	</div>
-</section>
-
 <!-- About Preview -->
 <section class="about-preview">
 	<h2 class="section-title">A Product Engineer at Heart</h2>
@@ -67,19 +51,27 @@
 		engineering habits.
 	</p>
 	<div class="cta-group" style="margin-top: var(--space-4); justify-content: center;">
-		<a href="/resume" class="btn btn-ghost"> View Experience → </a>
+		<a
+			href="https://linkedin.com/in/andrewkiernan"
+			target="_blank"
+			rel="noopener noreferrer"
+			class="btn btn-ghost"
+		>
+			View Experience →
+		</a>
 	</div>
 </section>
 
-<!-- Featured Case Studies -->
-<section class="case-studies-section">
-	<h2 class="section-title">Recent Projects</h2>
+<!-- Selected Work -->
+<section class="work-section">
+	<h2 class="section-title">Selected Work</h2>
 	<p class="section-subtitle lead">
-		A few things I've built, from production product work to side projects that sharpen my craft.
+		A few things I've built, from production product work to side projects that keep the craft
+		sharp.
 	</p>
-	<div class="case-studies-grid">
-		{#each data.featuredCaseStudies as caseStudy}
-			<CaseStudyCard {...caseStudy} />
+	<div class="work-grid">
+		{#each data.featuredProjects as project}
+			<ProjectCard {...project} />
 		{/each}
 	</div>
 	<div class="cta-group" style="margin-top: var(--space-6); justify-content: center;">
@@ -87,26 +79,14 @@
 	</div>
 </section>
 
-<!-- Process Timeline -->
-<section class="process-section">
-	<h2 class="section-title">How I Work</h2>
-	<p class="section-subtitle lead">
-		A simple approach I use to turn ideas into reliable, shippable software.
-	</p>
-	<div class="process-container">
-		<ProcessTimeline steps={data.consultingProcess} />
-	</div>
-</section>
-
 <!-- Final CTA -->
 <section class="final-cta">
 	<div class="cta-card">
-		<h2 style="margin-bottom: var(--space-3);">Want to Connect?</h2>
+		<h2 style="margin-bottom: var(--space-3);">Want to connect?</h2>
 		<p class="lead" style="margin-bottom: var(--space-4);">
-			If you're building something interesting, I'd love to hear about it.
+			If you're building something interesting or just want to talk shop, I'd love to hear from you.
 		</p>
-		<a href="/contact" class="btn btn-primary"> Say Hello </a>
-		<p class="cta-subtext">Open to thoughtful conversations and collaborations</p>
+		<a href="/contact/" class="btn btn-primary"> Say Hello </a>
 	</div>
 </section>
 
@@ -191,36 +171,15 @@
 		padding-right: var(--space-4);
 	}
 
-	/* Services Section */
-	.services-section {
+	/* Selected Work Section */
+	.work-section {
 		padding: var(--space-12) 0;
 	}
 
-	.services-grid {
+	.work-grid {
 		display: grid;
 		gap: var(--space-6);
 		grid-template-columns: 1fr;
-	}
-
-	/* Case Studies Section */
-	.case-studies-section {
-		padding: var(--space-12) 0;
-	}
-
-	.case-studies-grid {
-		display: grid;
-		gap: var(--space-6);
-		grid-template-columns: 1fr;
-	}
-
-	/* Process Section */
-	.process-section {
-		padding: var(--space-12) 0;
-	}
-
-	.process-container {
-		max-width: 1200px;
-		margin: 0 auto;
 	}
 
 	/* Final CTA */
@@ -235,12 +194,6 @@
 		padding: var(--space-8);
 		text-align: center;
 		box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
-	}
-
-	.cta-subtext {
-		margin-top: var(--space-3);
-		font-size: var(--text-sm);
-		color: var(--text-tertiary);
 	}
 
 	/* Desktop Layout */
@@ -278,11 +231,7 @@
 			padding-right: var(--space-8);
 		}
 
-		.services-grid {
-			grid-template-columns: repeat(2, 1fr);
-		}
-
-		.case-studies-grid {
+		.work-grid {
 			grid-template-columns: repeat(2, 1fr);
 		}
 	}
@@ -291,10 +240,6 @@
 		.about-preview {
 			margin-left: -10vw;
 			margin-right: -10vw;
-		}
-
-		.services-grid {
-			grid-template-columns: repeat(3, 1fr);
 		}
 	}
 </style>

@@ -3,6 +3,13 @@
 	import type { PageData } from './$types';
 
 	export let data: PageData;
+
+	// Normalize a project slug into a stable, URL-safe anchor id.
+	const anchorId = (slug: string) =>
+		slug
+			.toLowerCase()
+			.replace(/[^a-z0-9]+/g, '-')
+			.replace(/(^-|-$)/g, '');
 </script>
 
 <svelte:head>
@@ -17,7 +24,7 @@
 	{#each data.projects as project}
 		<article class="project">
 			<div class="project-header">
-				<h1 class="project-title">{project.title}</h1>
+				<h1 class="project-title" id={anchorId(project.slug)}>{project.title}</h1>
 
 				{#if project.tags.length > 0}
 					<div class="tags">
@@ -28,13 +35,29 @@
 				{/if}
 			</div>
 
-			<div class="cover-image-wrapper">
-				<Image
-					class="cover-image"
-					src={project.photos[0].url}
-					placeholder={project.photos[0].blur}
-					alt={`Cover photo for ${project.title}`}
-				/>
+			<div
+				class="bento"
+				data-count={project.photos.length}
+				style="--side-count: {Math.max(1, project.photos.length - 1)}"
+			>
+				<div class="bento-tile bento-hero">
+					<Image
+						class="bento-img"
+						src={project.photos[0].url}
+						placeholder={project.photos[0].blur}
+						alt={`${project.title} screenshot 1`}
+					/>
+				</div>
+				{#each project.photos.slice(1) as photo, i}
+					<div class="bento-tile">
+						<Image
+							class="bento-img"
+							src={photo.url}
+							placeholder={photo.blur}
+							alt={`${project.title} screenshot ${i + 2}`}
+						/>
+					</div>
+				{/each}
 			</div>
 
 			<div class="project-content">
@@ -77,6 +100,7 @@
 
 	.project-title {
 		margin-bottom: 0;
+		scroll-margin-top: var(--space-6);
 	}
 
 	/* Tech badges */
@@ -96,19 +120,48 @@
 		letter-spacing: var(--tracking-wide);
 	}
 
-	/* Cover image */
-	.cover-image-wrapper {
-		width: 100%;
-		max-height: 400px;
+	/* Bento mosaic */
+	.bento {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: var(--space-3);
+	}
+
+	.bento-tile {
 		overflow: hidden;
 		border-radius: 12px;
 		border: 1px solid var(--color-neutral-300);
+		background: var(--color-neutral-100);
+		aspect-ratio: 16 / 10;
 	}
 
-	.cover-image-wrapper :global(.cover-image) {
+	.bento-tile :global(.bento-img) {
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
+		display: block;
+	}
+
+	@media screen and (min-width: 768px) {
+		.bento {
+			grid-template-columns: 2fr 1fr;
+			grid-template-rows: repeat(var(--side-count, 1), 1fr);
+			aspect-ratio: 16 / 9;
+		}
+
+		.bento[data-count="1"] {
+			grid-template-columns: 1fr;
+			grid-template-rows: 1fr;
+			aspect-ratio: 16 / 10;
+		}
+
+		.bento-tile {
+			aspect-ratio: auto;
+		}
+
+		.bento-hero {
+			grid-row: 1 / -1;
+		}
 	}
 
 	/* Markdown content */

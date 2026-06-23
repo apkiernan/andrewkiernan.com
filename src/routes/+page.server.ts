@@ -1,20 +1,15 @@
 import type { PageServerLoad } from "./$types";
 import { transformImage } from "$lib/transformImage";
-import { services } from "$lib/data/services";
-import { caseStudies } from "$lib/data/caseStudies";
-import { consultingProcess } from "$lib/data/process";
+import { featuredProjects } from "$lib/data/featuredProjects";
 
 export const load: PageServerLoad = async ({ fetch }) => {
 	const data = await getData(fetch);
 
-	// Filter featured case studies
-	const featuredCaseStudies = caseStudies.filter((cs) => cs.published && cs.featured).slice(0, 3);
+	const projects = featuredProjects.filter((p) => p.published && p.featured).slice(0, 3);
 
 	return {
 		headshot: data.headshot,
-		services,
-		featuredCaseStudies,
-		consultingProcess,
+		featuredProjects: projects,
 	};
 };
 

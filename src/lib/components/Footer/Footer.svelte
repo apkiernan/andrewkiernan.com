@@ -8,36 +8,41 @@
 
 <footer>
 	<div class="footer-content">
-		<nav class="footer-nav" aria-label="Footer navigation">
-			<a href="/blog/">Blog</a>
-			<a href="/projects/">Projects</a>
-			<a href="/resume/">Resume</a>
-			<a href="/contact/">Contact</a>
-		</nav>
+		<div class="footer-top">
+			<nav class="footer-nav" aria-label="Footer navigation">
+				<a href="/blog/">Blog</a>
+				<a href="/projects/">Projects</a>
+				<a href="/contact/">Contact</a>
+			</nav>
 
-		<div class="footer-social">
-			<a
-				href="https://github.com/apkiernan"
-				target="_blank"
-				rel="noopener noreferrer"
-				aria-label="GitHub"
-			>
-				<Github />
-			</a>
-			<a
-				href="https://linkedin.com/in/andrewkiernan"
-				target="_blank"
-				rel="noopener noreferrer"
-				aria-label="LinkedIn"
-			>
-				<Linkedin />
-			</a>
-			<a href="mailto:apkiernan@gmail.com" aria-label="Email">
-				<Email />
-			</a>
+			<div class="footer-social">
+				<a
+					href="https://github.com/apkiernan"
+					target="_blank"
+					rel="noopener noreferrer"
+					aria-label="GitHub"
+				>
+					<Github />
+				</a>
+				<a
+					href="https://linkedin.com/in/andrewkiernan"
+					target="_blank"
+					rel="noopener noreferrer"
+					aria-label="LinkedIn"
+				>
+					<Linkedin />
+				</a>
+				<a href="mailto:apkiernan@gmail.com" aria-label="Email">
+					<Email />
+				</a>
+			</div>
+
+			<p class="footer-copyright">&copy; Andrew Kiernan {date}</p>
 		</div>
 
-		<p class="footer-copyright">&copy; Andrew Kiernan {date}</p>
+		<p class="footer-availability">
+			Open to occasional advisory work and select side projects.
+		</p>
 	</div>
 </footer>
 
@@ -55,6 +60,21 @@
 		flex-direction: column;
 		align-items: center;
 		gap: var(--space-4);
+	}
+
+	.footer-top {
+		width: 100%;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: var(--space-4);
+	}
+
+	.footer-availability {
+		margin: 0;
+		font-size: var(--text-sm);
+		color: var(--text-tertiary);
+		text-align: center;
 	}
 
 	.footer-nav {
@@ -118,7 +138,7 @@
 			padding: var(--space-6) var(--space-8);
 		}
 
-		.footer-content {
+		.footer-top {
 			flex-direction: row;
 			justify-content: space-between;
 		}

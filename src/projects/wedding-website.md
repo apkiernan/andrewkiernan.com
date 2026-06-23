@@ -1,8 +1,11 @@
 ---
 title: "The Kiernan Wedding Website"
 slug: "wedding-website"
-cover_photo: "/projects/wedding-cover.png"
-order: 2
+screenshots:
+  - /projects/wedding-cover.png
+  - /projects/Wedding-Home.png
+  - /projects/Wedding-Admin.png
+order: 1
 tags:
   - Go
   - Templ
@@ -26,6 +29,7 @@ I built my own wedding website. The site serves as a central hub for guests to l
 - **Photo Gallery**: Responsive masonry gallery showcasing engagement photos with optimized image loading
 - **Venue Information**: Details about the ceremony and reception locations
 - **Wedding Party**: Profiles and photos of bridesmaids and groomsmen
+- **RSVP + Admin Portal**: Guests RSVP and select meals on the public site; Molly and I manage responses, track head counts, and export guest lists from a private admin dashboard
 - **Static Site Generation**: Pre-rendered HTML for blazing-fast page loads
 - **Performance Optimized**: Lighthouse CI integration with 90+ scores across all metrics
 - **Responsive Images**: Modern format support (AVIF/WebP) with automatic fallbacks

@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is Andrew Kiernan's personal website built with SvelteKit, featuring a blog, projects showcase, resume, and contact page. The site is statically generated and deployed to Netlify.
+This is Andrew Kiernan's personal website built with SvelteKit, featuring a blog, projects showcase, and contact page. The site is statically generated and deployed to Netlify.
 
 ## Technology Stack
 
@@ -76,8 +76,8 @@ pnpm preview          # Preview production build
 
 ```
 src/lib/components/
-├── Consulting/      # Consulting-specific components (ServiceCard, Testimonial, CaseStudyCard, ProcessTimeline)
-├── Footer/          # Site footer with nav, social links, copyright
+├── ProjectCard/     # Card for featured projects on the homepage "Selected Work" section
+├── Footer/          # Site footer with nav, social links, copyright, soft availability line
 ├── Icons/           # SVG icon components (theme icons, logos)
 ├── Image/           # Image component with blur placeholder
 └── Navbar/          # Navigation with mobile hamburger menu and theme switcher
@@ -85,24 +85,25 @@ src/lib/components/
 
 ### Data Architecture
 
-**Consulting Data** (`src/lib/data/`)
+**Homepage Data** (`src/lib/data/`)
 
-- Centralized TypeScript data files for consulting content
-- Types defined in `src/lib/types/consulting.ts`
+- Centralized TypeScript data files for structured homepage content
+- Types defined in `src/lib/types/projects.ts`
 - Imported directly in server load functions (no database)
-- Files: `services.ts`, `testimonials.ts`, `caseStudies.ts`, `process.ts`
+- Files: `featuredProjects.ts` (hand-picked projects for the "Selected Work" section)
 
 **Content vs Data**
 
 - **Markdown files** (`src/posts/*.md`, `src/projects/*.md`): Long-form content rendered via MDsveX
-- **TypeScript data** (`src/lib/data/*.ts`): Structured data for homepage consulting sections
+- **TypeScript data** (`src/lib/data/*.ts`): Structured data for homepage sections
 
 ### Route Organization
 
 - Standard SvelteKit file-based routing
 - Server load functions fetch content at build time
-- Pages: `/` (consultant-focused home), `/blog`, `/blog/[slug]`, `/projects`, `/contact`, `/resume`
-- Homepage (`src/routes/+page.svelte`) uses consulting components and data imports
+- Pages: `/` (engineer-focused home), `/blog`, `/blog/[slug]`, `/projects`, `/contact`
+- Homepage (`src/routes/+page.svelte`): hero → selected work → about → contact CTA
+- Site positions Andrew as a staff engineer; a soft "open to side work" signal lives only in the footer and on the contact page (not a consultant pitch)
 
 ## MDsveX Configuration
 
@@ -176,5 +177,5 @@ src/lib/components/
 **Type Safety**
 
 - Centralized types in `src/lib/types/`
-- All consulting data files use TypeScript interfaces
+- Structured data files use TypeScript interfaces
 - Strict TypeScript mode enabled throughout

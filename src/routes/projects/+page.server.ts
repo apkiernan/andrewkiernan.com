@@ -13,7 +13,7 @@ type ProjectGlobResult = {
 	metadata: {
 		title: string;
 		slug: string;
-		cover_photo: string;
+		screenshots: string[];
 		order?: number;
 		tags?: string[];
 		links?: ProjectLink[];
@@ -31,13 +31,18 @@ export const load: PageServerLoad = async ({ fetch }) => {
 	for (const path in paths) {
 		const proj = paths[path];
 
-		const imgResponse = await fetch(proj.metadata.cover_photo);
-		const buffer = await imgResponse.arrayBuffer();
-		const { blur } = await transformImage(Buffer.from(buffer));
+		const photos = await Promise.all(
+			proj.metadata.screenshots.map(async (src) => {
+				const res = await fetch(src);
+				const buf = await res.arrayBuffer();
+				const { blur } = await transformImage(Buffer.from(buf));
+				return { url: src, blur };
+			}),
+		);
 		const content = render(proj.default).body;
 		projects.push({
 			content,
-			photos: [{ url: proj.metadata.cover_photo, blur }],
+			photos,
 			title: proj.metadata.title,
 			slug: proj.metadata.slug,
 			order: proj.metadata.order || 999,
