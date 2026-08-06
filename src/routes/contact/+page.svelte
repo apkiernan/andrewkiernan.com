@@ -36,6 +36,21 @@
 		</a>
 
 		<a
+			href="https://linkedin.com/in/apkiernan"
+			target="_blank"
+			rel="noopener noreferrer"
+			class="contact-card"
+		>
+			<div class="card-icon">
+				<Linkedin />
+			</div>
+			<div class="card-details">
+				<h3>LinkedIn</h3>
+				<span class="card-value">apkiernan</span>
+			</div>
+		</a>
+
+		<a
 			href="https://github.com/apkiernan"
 			target="_blank"
 			rel="noopener noreferrer"
@@ -47,21 +62,6 @@
 			<div class="card-details">
 				<h3>GitHub</h3>
 				<span class="card-value">apkiernan</span>
-			</div>
-		</a>
-
-		<a
-			href="https://linkedin.com/in/apkiernan"
-			target="_blank"
-			rel="noopener noreferrer"
-			class="contact-card"
-		>
-			<div class="card-icon">
-				<Linkedin />
-			</div>
-			<div class="card-details">
-				<h3>LinkedIn</h3>
-				<span class="card-value">andrewkiernan</span>
 			</div>
 		</a>
 	</div>

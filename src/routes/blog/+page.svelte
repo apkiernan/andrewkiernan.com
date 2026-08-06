@@ -23,7 +23,7 @@
 		/>
 		<div>
 			<a href={`/blog/${post.slug}`}>
-				<p>{post.title}</p>
+				<p>{post.title}{#if !post.published}<span class="draft-badge">Draft</span>{/if}</p>
 			</a>
 		</div>
 	</div>
@@ -42,9 +42,30 @@
 		}
 	}
 
+	.grid {
+		margin-bottom: var(--space-6);
+	}
+
+	.grid:last-child {
+		margin-bottom: 0;
+	}
+
 	.grid :global(.img) {
 		height: auto;
 		max-height: 25vh;
 		width: 100%;
+	}
+
+	.draft-badge {
+		margin-left: var(--space-2);
+		padding: 0.1em 0.5em;
+		border: 1px solid var(--primary-color);
+		border-radius: 4px;
+		color: var(--primary-color);
+		font-size: 0.7rem;
+		font-weight: 600;
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+		vertical-align: middle;
 	}
 </style>

@@ -1,5 +1,4 @@
 <script lang="ts">
-	import Github from '$lib/img/social/github.svelte';
 	import Linkedin from '$lib/img/social/linkedin.svelte';
 	import Email from '$lib/img/social/email.svelte';
 
@@ -17,15 +16,7 @@
 
 			<div class="footer-social">
 				<a
-					href="https://github.com/apkiernan"
-					target="_blank"
-					rel="noopener noreferrer"
-					aria-label="GitHub"
-				>
-					<Github />
-				</a>
-				<a
-					href="https://linkedin.com/in/andrewkiernan"
+					href="https://linkedin.com/in/apkiernan"
 					target="_blank"
 					rel="noopener noreferrer"
 					aria-label="LinkedIn"

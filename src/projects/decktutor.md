@@ -1,6 +1,8 @@
 ---
 title: "DeckTutor"
-slug: "DeckTutor"
+slug: "decktutor"
+description: "A Magic: The Gathering platform that unifies collection tracking and deck building, with a chat-based AI deck assistant and a live-frame mobile card scanner."
+featured: true
 screenshots:
   - /projects/DeckTutor-Home.png
   - /projects/DeckTutor-Collection.png

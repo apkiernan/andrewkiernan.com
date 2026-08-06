@@ -1,6 +1,8 @@
 ---
 title: "The Kiernan Wedding Website"
 slug: "wedding-website"
+description: "My own wedding site: a Go and Templ static build with an RSVP flow and a private admin dashboard for tracking responses, deployed to AWS via Terraform."
+featured: true
 screenshots:
   - /projects/wedding-cover.png
   - /projects/Wedding-Home.png
@@ -16,8 +18,6 @@ tags:
 links:
   - label: Live Site
     url: https://thekiernanwedding.com
-  - label: GitHub
-    url: https://github.com/apkiernan/thedrewzers
 ---
 
 ## Overview

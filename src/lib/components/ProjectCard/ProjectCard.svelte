@@ -4,7 +4,6 @@
 	 * Displays a project with cover image, highlights, and tags.
 	 */
 	import Image from '$lib/components/Image/Image.svelte';
-	import type { Highlight } from '$lib/types/projects';
 
 	export let slug: string;
 	export let title: string;
@@ -12,11 +11,10 @@
 	export let coverImage: string;
 	export let coverImagePlaceholder: string;
 	export let tags: string[] = [];
-	export let highlights: Highlight[] = [];
 </script>
 
 <article class="project-card">
-	<a href="/projects/#{slug}" class="card-link">
+	<a href="/projects/{slug}/" class="card-link">
 		<div class="cover-image-wrapper">
 			<Image src={coverImage} placeholder={coverImagePlaceholder} alt={title} class="cover-image" />
 			<div class="image-overlay">
@@ -32,19 +30,6 @@
 				<div class="tags">
 					{#each tags as tag}
 						<span class="tag">{tag}</span>
-					{/each}
-				</div>
-			{/if}
-
-			{#if highlights.length > 0}
-				<div class="highlights">
-					{#each highlights.slice(0, 3) as highlight}
-						<div class="highlight">
-							<span class="highlight-value" class:trend-up={highlight.trend === 'up'}>
-								{highlight.value}
-							</span>
-							<span class="highlight-label">{highlight.label}</span>
-						</div>
 					{/each}
 				</div>
 			{/if}
@@ -165,39 +150,6 @@
 		font-weight: 500;
 	}
 
-	.highlights {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
-		gap: var(--space-3);
-		padding-top: var(--space-3);
-		border-top: 1px solid var(--color-neutral-300);
-	}
-
-	.highlight {
-		display: flex;
-		flex-direction: column;
-		gap: 4px;
-	}
-
-	.highlight-value {
-		font-size: var(--text-lg);
-		font-weight: 700;
-		color: var(--text-color);
-		line-height: 1;
-	}
-
-	.highlight-value.trend-up {
-		color: var(--color-success-600);
-	}
-
-	.highlight-label {
-		font-size: var(--text-xs);
-		color: var(--text-tertiary);
-		text-transform: uppercase;
-		letter-spacing: var(--tracking-wide);
-		line-height: 1.2;
-	}
-
 	@media screen and (max-width: 768px) {
 		.card-content {
 			padding: var(--space-3);
@@ -205,10 +157,6 @@
 
 		.project-title {
 			font-size: var(--text-lg);
-		}
-
-		.highlights {
-			grid-template-columns: repeat(3, 1fr);
 		}
 	}
 </style>

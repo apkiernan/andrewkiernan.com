@@ -1,11 +1,12 @@
 ---
 title: "ComicStack"
 slug: "comic-stack"
+description: "A self-hosted comic reader for local CBR/CBZ libraries, built in Rust after Kavita proved too slow for my collection. Ships as a single Docker container."
 screenshots:
   - /projects/ComicStack-Library.png
   - /projects/ComicStack-Reader.png
   - /projects/ComicStack-Reader-Spread.png
-order: 3
+order: 4
 tags:
   - Rust
   - SvelteKit

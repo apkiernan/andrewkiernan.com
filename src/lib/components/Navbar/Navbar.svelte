@@ -31,11 +31,8 @@
 		<Switch />
 	</div>
 
-	<!-- Desktop nav -->
+	<!-- Desktop nav. Blog is intentionally footer-only until there's more than one published post. -->
 	<div class="nav-links desktop-nav">
-		<a class="nav-link" class:active={$page.url.pathname.startsWith('/blog')} href="/blog">
-			Blog
-		</a>
 		<a class="nav-link" class:active={$page.url.pathname.startsWith('/projects')} href="/projects">
 			Projects
 		</a>
@@ -62,14 +59,6 @@
 {#if menuOpen}
 	<div class="mobile-overlay" on:click={closeMenu} on:keydown={closeMenu} role="presentation"></div>
 	<div class="mobile-menu" role="navigation">
-		<a
-			class="mobile-link"
-			class:active={$page.url.pathname.startsWith('/blog')}
-			href="/blog"
-			on:click={closeMenu}
-		>
-			Blog
-		</a>
 		<a
 			class="mobile-link"
 			class:active={$page.url.pathname.startsWith('/projects')}
@@ -104,6 +93,7 @@
 
 	.site-theme-toggle {
 		flex: 1;
+		margin-left: var(--space-3);
 	}
 
 	.brand-link {

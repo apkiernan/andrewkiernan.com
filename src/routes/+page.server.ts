@@ -1,15 +1,18 @@
 import type { PageServerLoad } from "./$types";
 import { transformImage } from "$lib/transformImage";
-import { featuredProjects } from "$lib/data/featuredProjects";
+import { projects, toCard } from "$lib/projects";
 
 export const load: PageServerLoad = async ({ fetch }) => {
 	const data = await getData(fetch);
 
-	const projects = featuredProjects.filter((p) => p.published && p.featured).slice(0, 3);
+	const featured = projects
+		.filter((p) => p.metadata.featured)
+		.slice(0, 3)
+		.map((p) => toCard(fetch, p.metadata));
 
 	return {
 		headshot: data.headshot,
-		featuredProjects: projects,
+		featuredProjects: await Promise.all(featured),
 	};
 };
 

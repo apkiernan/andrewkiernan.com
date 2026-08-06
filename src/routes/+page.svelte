@@ -10,7 +10,7 @@
 	<title>Andrew Kiernan - Staff Software Engineer</title>
 	<meta
 		name="description"
-		content="Andrew Kiernan is a staff software engineer who builds and writes about the web with React, TypeScript, and Go."
+		content="Andrew Kiernan is a staff software engineer who builds for the web with React, TypeScript, and Go."
 	/>
 </svelte:head>
 
@@ -18,7 +18,7 @@
 <section class="hero-section">
 	<div class="hero-content">
 		<span class="overline">Staff Software Engineer</span>
-		<h1 class="hero-headline">I build and write about the web.</h1>
+		<h1 class="hero-headline">I build things for the web.</h1>
 		<p class="hero-subhead lead">
 			I care about shipping useful product, keeping systems maintainable, and helping teams build
 			strong engineering habits. Most of my work lives in React, TypeScript, and Go.
@@ -26,7 +26,7 @@
 
 		<div class="cta-group">
 			<a href="/projects/" class="btn btn-primary"> View Projects </a>
-			<a href="/blog/" class="btn btn-secondary"> Read the Blog </a>
+			<a href="/contact/" class="btn btn-secondary"> Get in Touch </a>
 		</div>
 	</div>
 
@@ -52,7 +52,7 @@
 	</p>
 	<div class="cta-group" style="margin-top: var(--space-4); justify-content: center;">
 		<a
-			href="https://linkedin.com/in/andrewkiernan"
+			href="https://linkedin.com/in/apkiernan"
 			target="_blank"
 			rel="noopener noreferrer"
 			class="btn btn-ghost"
@@ -66,12 +66,18 @@
 <section class="work-section">
 	<h2 class="section-title">Selected Work</h2>
 	<p class="section-subtitle lead">
-		A few things I've built, from production product work to side projects that keep the craft
-		sharp.
+		A few things I've built end to end on my own time — the projects that keep the craft sharp.
 	</p>
 	<div class="work-grid">
 		{#each data.featuredProjects as project}
-			<ProjectCard {...project} />
+			<ProjectCard
+				slug={project.slug}
+				title={project.title}
+				description={project.description}
+				coverImage={project.cover.url}
+				coverImagePlaceholder={project.cover.blur}
+				tags={project.tags}
+			/>
 		{/each}
 	</div>
 	<div class="cta-group" style="margin-top: var(--space-6); justify-content: center;">
