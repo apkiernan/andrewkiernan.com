@@ -1,14 +1,16 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 
-	export let src: string;
-	export let alt: string;
-	export let placeholder: string;
-	let klass: string;
-	export { klass as class };
+	type Props = {
+		src: string;
+		alt: string;
+		placeholder: string;
+		class: string;
+	};
+	let { src, alt, placeholder, class: klass }: Props = $props();
 
-	$: actualSrc = placeholder;
-	let img: HTMLImageElement;
+	let actualSrc = $derived(placeholder);
+	let img = $state<HTMLImageElement>();
 
 	onMount(() => {
 		const fullSize = new Image();
