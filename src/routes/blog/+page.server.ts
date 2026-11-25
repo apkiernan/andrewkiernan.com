@@ -21,7 +21,7 @@ export const load: PageServerLoad = async ({ fetch }) => {
 
 	for (const mod of Object.values(paths)) {
 		// Drafts (published: false) are listed during `pnpm dev` so they can be previewed,
-		// but never during build/prerender — `dev` is false there, so they aren't linked,
+		// but never during build/prerender. `dev` is false there, so they aren't linked,
 		// aren't crawled, and never make it into the static output.
 		if (mod.metadata.published || dev) {
 			const imgResponse = await fetch(mod.metadata.cover_photo);

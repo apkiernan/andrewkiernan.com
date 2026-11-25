@@ -8,20 +8,19 @@
 	<title>Contact | Andrew Kiernan</title>
 	<meta
 		name="description"
-		content="Get in touch with Andrew Kiernan about software engineering, product development, writing, or collaboration opportunities."
+		content="Get in touch with Andrew Kiernan about software engineering, product development, writing, or working together."
 	/>
 </svelte:head>
 
 <section class="contact-page">
-	<h1>Let's Connect</h1>
+	<h1>Let's connect</h1>
 	<p class="lead">
-		I'm always up for thoughtful conversations about product engineering, architecture, and building
-		better teams. If you'd like to connect, collaborate, or just chat about what you're working on,
-		reach out.
+		I'm always up for a conversation about product engineering, architecture, and building better
+		teams. If you want to collaborate, or just talk about what you're working on, reach out.
 	</p>
 	<p class="availability">
-		I'm also open to occasional advisory work and select side projects — if you have something
-		interesting in mind, I'd love to hear about it.
+		I'm also open to occasional advisory work and select side projects. If you have something in
+		mind, tell me about it.
 	</p>
 
 	<div class="contact-cards">

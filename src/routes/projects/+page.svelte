@@ -9,7 +9,7 @@
 	<title>Projects | Andrew Kiernan</title>
 	<meta
 		name="description"
-		content="Software projects built by Andrew Kiernan — a Magic: The Gathering collection platform, a movie-bracket web app, a self-hosted comic reader, and more."
+		content="Software projects built by Andrew Kiernan, including a Magic: The Gathering collection tracker, a movie-bracket web app, and a self-hosted comic reader."
 	/>
 </svelte:head>
 
@@ -17,7 +17,7 @@
 	<header class="page-header">
 		<h1>Projects</h1>
 		<p class="lead">
-			Things I've built end to end — most of them because I wanted to use them myself.
+			Things I've built end to end, most of them because I wanted to use them myself.
 		</p>
 	</header>
 

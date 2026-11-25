@@ -9,7 +9,7 @@
 	<title>Blog | Andrew Kiernan</title>
 	<meta
 		name="description"
-		content="Technical articles on React, TypeScript, functional programming, and modern web development by Andrew Kiernan."
+		content="Articles on React, TypeScript, and functional programming by Andrew Kiernan."
 	/>
 </svelte:head>
 

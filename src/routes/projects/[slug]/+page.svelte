@@ -68,7 +68,7 @@
 	<aside class="project-cta">
 		<p>
 			Building something along these lines, or untangling a similar problem? I like talking about
-			this stuff — <a href="/contact/">drop me a note</a>.
+			this stuff, so <a href="/contact/">drop me a note</a>.
 		</p>
 	</aside>
 </article>
@@ -231,7 +231,7 @@
 		line-height: 1;
 	}
 
-	/* Soft closing note — kept conversational rather than a pitch. */
+	/* Soft closing note, kept conversational rather than a pitch. */
 	.project-cta {
 		margin-top: var(--space-6);
 		padding-top: var(--space-6);

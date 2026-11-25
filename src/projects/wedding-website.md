@@ -1,7 +1,7 @@
 ---
 title: "The Kiernan Wedding Website"
 slug: "wedding-website"
-description: "My own wedding site: a Go and Templ static build with an RSVP flow and a private admin dashboard for tracking responses, deployed to AWS via Terraform."
+description: "My own wedding site. A Go and Templ static build with an RSVP flow and a private admin dashboard for tracking responses, deployed to AWS with Terraform."
 featured: true
 screenshots:
   - /projects/wedding-cover.png
@@ -22,32 +22,22 @@ links:
 
 ## Overview
 
-I built my own wedding website. The site serves as a central hub for guests to learn about the wedding details, view photos, meet the wedding party, and find venue information.
+I built the website for my own wedding. Guests use it to RSVP, look at photos, meet the wedding party, and find the venue.
 
-## Key Features
+## Key features
 
-- **Photo Gallery**: Responsive masonry gallery showcasing engagement photos with optimized image loading
-- **Venue Information**: Details about the ceremony and reception locations
-- **Wedding Party**: Profiles and photos of bridesmaids and groomsmen
-- **RSVP + Admin Portal**: Guests RSVP and select meals on the public site; Molly and I manage responses, track head counts, and export guest lists from a private admin dashboard
-- **Static Site Generation**: Pre-rendered HTML for blazing-fast page loads
-- **Performance Optimized**: Lighthouse CI integration with 90+ scores across all metrics
-- **Responsive Images**: Modern format support (AVIF/WebP) with automatic fallbacks
-
-## Technical Highlights
-
-- **Go + Templ**: Server-side templating with type-safe components
-- **Tailwind CSS**: Utility-first styling with custom design system
-- **AWS Infrastructure**: Lambda + S3 + CloudFront deployment via Terraform
-- **Hybrid Architecture**: Static site generation with optional API routes
-- **Modern Image Pipeline**: Automated responsive image generation and optimization
-- **Hot Reload Development**: Fast iteration with Air for Go and Tailwind watch mode
+- **Photo gallery.** A responsive masonry gallery of our engagement photos.
+- **Venue information.** Details on the ceremony and reception locations.
+- **Wedding party.** Profiles and photos of the bridesmaids and groomsmen.
+- **RSVP and admin portal.** Guests RSVP and pick meals on the public site. Molly and I manage responses, track head counts, and export guest lists from a private admin dashboard.
+- **Responsive images.** Photos are served as AVIF or WebP, with a fallback for older browsers.
+- **Performance.** Lighthouse CI checks the site, which scores 90+ in every category.
 
 ## Architecture
 
-The site uses a hybrid approach that combines static site generation with serverless capabilities:
-
-- Static HTML pages generated at build time and served from S3/CloudFront
-- Optional API routes handled by AWS Lambda for dynamic features
-- Terraform-managed infrastructure for reproducible deployments
-- Automated cache invalidation for instant content updates
+- **Templating.** Go with Templ. Templ components compile to Go, so the compiler type-checks them.
+- **Styling.** Tailwind CSS with a custom theme.
+- **Hosting.** The build generates static HTML, served from S3 and CloudFront. AWS Lambda handles the API routes.
+- **Infrastructure.** Terraform manages the AWS resources. Deploys invalidate the CloudFront cache, so content updates show up right away.
+- **Images.** The build generates the responsive image sizes and formats.
+- **Local development.** Air reloads the Go server and Tailwind runs in watch mode.

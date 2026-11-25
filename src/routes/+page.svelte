@@ -20,8 +20,8 @@
 		<span class="overline">Staff Software Engineer</span>
 		<h1 class="hero-headline">I build things for the web.</h1>
 		<p class="hero-subhead lead">
-			I care about shipping useful product, keeping systems maintainable, and helping teams build
-			strong engineering habits. Most of my work lives in React, TypeScript, and Go.
+			I like shipping product people use and keeping the systems behind it maintainable. Most of my
+			work is in React, TypeScript, and Go.
 		</p>
 
 		<div class="cta-group">
@@ -33,7 +33,7 @@
 	<div class="hero-visual">
 		<div class="headshot-wrapper">
 			<Image
-				alt="Andrew Kiernan - Professional Headshot"
+				alt="Headshot of Andrew Kiernan"
 				class="headshot-professional"
 				src={data.headshot.url}
 				placeholder={data.headshot.blur}
@@ -44,11 +44,10 @@
 
 <!-- About Preview -->
 <section class="about-preview">
-	<h2 class="section-title">A Product Engineer at Heart</h2>
+	<h2 class="section-title">A product engineer at heart</h2>
 	<p class="lead" style="max-width: 800px; margin: 0 auto;">
-		Over 11+ years, I've built production applications across startups and established companies. I
-		like solving messy problems, balancing speed with quality, and mentoring teams toward strong
-		engineering habits.
+		I've spent more than 11 years building production applications at startups and established
+		companies. I like messy problems, and I like mentoring the engineers I work with.
 	</p>
 	<div class="cta-group" style="margin-top: var(--space-4); justify-content: center;">
 		<a
@@ -64,10 +63,8 @@
 
 <!-- Selected Work -->
 <section class="work-section">
-	<h2 class="section-title">Selected Work</h2>
-	<p class="section-subtitle lead">
-		A few things I've built end to end on my own time — the projects that keep the craft sharp.
-	</p>
+	<h2 class="section-title">Selected work</h2>
+	<p class="section-subtitle lead">A few things I've built end to end on my own time.</p>
 	<div class="work-grid">
 		{#each data.featuredProjects as project}
 			<ProjectCard
