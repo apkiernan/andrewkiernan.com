@@ -1,7 +1,7 @@
 <script lang="ts">
 	import Switch from './ThemeSwitcher.svelte';
-	import { page } from '$app/stores';
-	import { theme } from '$lib/theme/themeStore';
+	import { page } from '$app/state';
+	import { theme } from '#lib/theme/themeStore.ts';
 
 	import Logo from '../Icons/Logo.svelte';
 	import LogoInverted from '../Icons/LogoInverted.svelte';
@@ -33,10 +33,10 @@
 
 	<!-- Desktop nav. Blog is intentionally footer-only until there's more than one published post. -->
 	<div class="nav-links desktop-nav">
-		<a class="nav-link" class:active={$page.url.pathname.startsWith('/projects')} href="/projects">
+		<a class="nav-link" class:active={page.url.pathname.startsWith('/projects')} href="/projects">
 			Projects
 		</a>
-		<a class="nav-link" class:active={$page.url.pathname.startsWith('/contact')} href="/contact">
+		<a class="nav-link" class:active={page.url.pathname.startsWith('/contact')} href="/contact">
 			Contact
 		</a>
 	</div>
@@ -61,7 +61,7 @@
 	<div class="mobile-menu" role="navigation">
 		<a
 			class="mobile-link"
-			class:active={$page.url.pathname.startsWith('/projects')}
+			class:active={page.url.pathname.startsWith('/projects')}
 			href="/projects"
 			on:click={closeMenu}
 		>
@@ -69,7 +69,7 @@
 		</a>
 		<a
 			class="mobile-link"
-			class:active={$page.url.pathname.startsWith('/contact')}
+			class:active={page.url.pathname.startsWith('/contact')}
 			href="/contact"
 			on:click={closeMenu}
 		>

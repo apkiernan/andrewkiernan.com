@@ -1,18 +1,16 @@
 <script lang="ts">
+	import Seo from '#lib/components/Seo/Seo.svelte';
 	import type { PageData } from './$types';
-	import Image from '$lib/components/Image/Image.svelte';
-	import ProjectCard from '$lib/components/ProjectCard/ProjectCard.svelte';
+	import Image from '#lib/components/Image/Image.svelte';
+	import ProjectCard from '#lib/components/ProjectCard/ProjectCard.svelte';
 
 	export let data: PageData;
 </script>
 
-<svelte:head>
-	<title>Andrew Kiernan - Staff Software Engineer</title>
-	<meta
-		name="description"
-		content="Andrew Kiernan is a staff software engineer who builds for the web with React, TypeScript, and Go."
-	/>
-</svelte:head>
+<Seo
+	title="Andrew Kiernan - Staff Software Engineer"
+	description="Andrew Kiernan is a staff software engineer who builds for the web with React, TypeScript, and Go."
+/>
 
 <!-- Hero Section -->
 <section class="hero-section">

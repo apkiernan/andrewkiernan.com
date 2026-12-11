@@ -1,11 +1,11 @@
 /**
- * atom-dark theme for `prism.js`
+ * atom-dark theme, adapted from `prism.js` to mdsvex 1.x (twinkleplop) `.tok` classes
  * Based on Atom's `atom-dark` theme: https://github.com/atom/atom-dark-syntax
  * @author Joe Gibson (@gibsjose)
  */
 
-code[class*="language-"],
-pre[class*="language-"] {
+pre[class*="language-"],
+pre[class*="language-"] code {
 	color: #c5c8c6;
 	text-shadow: 0 1px rgba(0, 0, 0, 0.3);
 	font-family: Inconsolata, Monaco, Consolas, "Courier New", Courier, monospace;
@@ -34,25 +34,18 @@ pre[class*="language-"] {
 	border-radius: 0.3em;
 }
 
-:not(pre) > code[class*="language-"],
 pre[class*="language-"] {
 	background: #1d1f21;
 }
 
-/* Inline code */
-:not(pre) > code[class*="language-"] {
-	padding: 0.1em;
-	border-radius: 0.3em;
-}
-
-.token.comment,
-.token.prolog,
-.token.doctype,
-.token.cdata {
+.tok.comment,
+.tok.prolog,
+.tok.doctype,
+.tok.cdata {
 	color: #7c7c7c;
 }
 
-.token.punctuation {
+.tok.punctuation {
 	color: #c5c8c6;
 }
 
@@ -60,84 +53,84 @@ pre[class*="language-"] {
 	opacity: 0.7;
 }
 
-.token.property,
-.token.keyword,
-.token.tag {
+.tok.property,
+.tok.keyword,
+.tok.tag_name {
 	color: #96cbfe;
 }
 
-.token.class-name {
+.tok.type,
+.tok.class_name {
 	color: #ffffb6;
-	text-decoration: underline;
 }
 
-.token.boolean,
-.token.constant {
+.tok.boolean,
+.tok.constant {
 	color: #99cc99;
 }
 
-.token.symbol,
-.token.deleted {
+.tok.symbol,
+.tok.deleted {
 	color: #f92672;
 }
 
-.token.number {
+.tok.number {
 	color: #ff73fd;
 }
 
-.token.selector,
-.token.attr-name,
-.token.string,
-.token.char,
-.token.builtin,
-.token.inserted {
+.tok.selector,
+.tok.attr_name,
+.tok.string,
+.tok.char,
+.tok.builtin,
+.tok.inserted {
 	color: #a8ff60;
 }
 
-.token.variable {
+.tok.variable {
 	color: #c6c5fe;
 }
 
-.token.operator {
+.tok.operator {
 	color: #ededed;
 }
 
-.token.entity {
+.tok.entity {
 	color: #ffffb6;
 	cursor: help;
 }
 
-.token.url {
+.tok.url {
 	color: #96cbfe;
 }
 
-.language-css .token.string,
-.style .token.string {
+.language-css .tok.string,
+.style .tok.string {
 	color: #87c38a;
 }
 
-.token.atrule,
-.token.attr-value {
+.tok.atrule,
+.tok.attr-value {
 	color: #f9ee98;
 }
 
-.token.function {
+.tok.function {
 	color: #dad085;
 }
 
-.token.regex {
+.tok.regex {
 	color: #e9c062;
 }
 
-.token.important {
+.tok.important {
 	color: #fd971f;
 }
 
-.token.important,
-.token.bold {
+.tok.important,
+.tok.bold {
 	font-weight: bold;
 }
 
-.token.italic {
+.tok.italic {
 	font-style: italic;
 }

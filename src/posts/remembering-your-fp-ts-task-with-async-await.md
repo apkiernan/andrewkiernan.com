@@ -15,7 +15,7 @@ The [fp-ts](https://github.com/gcanti/fp-ts) library is, and I have no authority
 type data = { firstName: string; lastName: string };
 type Task<A> = () => Promise<A>;
 
-const getData: Task<data> = () => Promise.resolve({ firstName: 'Andrew', lastName: 'Kiernan' };
+const getData: Task<data> = () => Promise.resolve({ firstName: 'Andrew', lastName: 'Kiernan' });
 ```
 
 Tasks are great because you can build up your async operations, handle any errors or data transformations, then pass a composed Task around as an ordinary value. When it comes time to actually get the result of this operation, just invoke the Task and get the result right where you need it.
@@ -33,7 +33,7 @@ const UserForm = () => {
       updateUser(user),
       mapTask(user => {
         setLoading(false);
-      }
+      })
     );
   }
   return (
@@ -51,7 +51,7 @@ We have a couple of options to handle this and ensure that we remember to call o
 
 ## Linting to the rescue
 
-**Note:** we will be using [eslint](https://eslint.org) as [tslint](https://github.com/palantir/tslint) is deprecated and encouraging users to switch to eslint.
+*Note:* we will be using [eslint](https://eslint.org) as [tslint](https://github.com/palantir/tslint) is deprecated and encouraging users to switch to eslint.
 
 In order to get our linter set up properly, we will need to install the relevant packages.
 
@@ -89,7 +89,7 @@ With the configuration out of the way, we can work on solving our issue. Our fir
      updateUser(user),
      mapTask(user => {
        setLoading(false);
-     }
+     })
   );
   task(); // Now we get a linter warning if
           // we forget to use our task variable
@@ -108,7 +108,7 @@ async function handleSubmit(user) {
     updateUser(user),
     mapTask(user => {
       setLoading(false);
-    }
+    })
   )(); // Forgetting these last parentheses will result in a linter error
 }
 ```

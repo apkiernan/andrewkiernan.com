@@ -1,7 +1,7 @@
 import { error } from "@sveltejs/kit";
-import { dev } from "$app/environment";
+import { dev } from "$app/env";
 import type { PageServerLoad } from "./$types";
-import { transformImage } from "$lib/transformImage";
+import { transformImage } from "#lib/transformImage.ts";
 import { render } from "svelte/server";
 
 export const load: PageServerLoad = async ({ params, fetch }) => {

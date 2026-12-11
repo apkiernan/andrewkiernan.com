@@ -3,7 +3,7 @@
 	 * ProjectCard Component
 	 * Displays a project with cover image, highlights, and tags.
 	 */
-	import Image from '$lib/components/Image/Image.svelte';
+	import Image from '#lib/components/Image/Image.svelte';
 
 	export let slug: string;
 	export let title: string;

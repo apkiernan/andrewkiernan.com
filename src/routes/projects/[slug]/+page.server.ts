@@ -1,7 +1,7 @@
 import { error } from "@sveltejs/kit";
 import { render } from "svelte/server";
 import type { EntryGenerator, PageServerLoad } from "./$types";
-import { getProject, projects, toPhoto } from "$lib/projects";
+import { getProject, projects, toPhoto } from "#lib/projects.ts";
 
 // Prerender a page per project rather than relying on the index being crawled.
 export const entries: EntryGenerator = () => projects.map((p) => ({ slug: p.metadata.slug }));

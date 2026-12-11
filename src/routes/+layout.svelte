@@ -1,10 +1,10 @@
 <script lang="ts">
 	import '../app.css';
-	import Navbar from '$lib/components/Navbar/Navbar.svelte';
-	import Footer from '$lib/components/Footer/Footer.svelte';
+	import Navbar from '#lib/components/Navbar/Navbar.svelte';
+	import Footer from '#lib/components/Footer/Footer.svelte';
 	import { onDestroy, onMount, type Snippet } from 'svelte';
 	import type { PageData } from './$types';
-	import { theme } from '$lib/theme/themeStore';
+	import { theme } from '#lib/theme/themeStore.ts';
 	import type { Unsubscriber } from 'svelte/store';
 
 	let { data, children }: { data: PageData; children: Snippet } = $props();

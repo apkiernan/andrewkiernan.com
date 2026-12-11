@@ -1,5 +1,5 @@
 import type { Component } from "svelte";
-import { transformImage } from "$lib/transformImage";
+import { transformImage } from "#lib/transformImage.ts";
 
 export type ProjectLink = {
 	label: string;

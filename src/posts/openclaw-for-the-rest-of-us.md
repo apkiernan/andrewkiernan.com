@@ -23,11 +23,11 @@ I have it running on an old laptop with Ubuntu Server. It manages homelab things
 
 A few examples from my setup:
 
-**Newsletter summaries.** I created a throwaway email account and subscribed it to a bunch of dev newsletters. Every morning, OpenClaw summarizes what came in and surfaces links to articles it thinks I'd actually want to read. (It does not have access to my real email.)
+*Newsletter summaries.* I created a throwaway email account and subscribed it to a bunch of dev newsletters. Every morning, OpenClaw summarizes what came in and surfaces links to articles it thinks I'd actually want to read. (It does not have access to my real email.)
 
-**Nightly brain dumps.** I have a cron job that prompts me at night to dump whatever I worked on or thought about. If I don't respond or tell it to skip, it still writes a brief entry based on what we worked on that day. These notes go straight to Obsidian.
+*Nightly brain dumps.* I have a cron job that prompts me at night to dump whatever I worked on or thought about. If I don't respond or tell it to skip, it still writes a brief entry based on what we worked on that day. These notes go straight to Obsidian.
 
-**Quick personal apps.** Recently I wanted a simple workout tracker — nothing fancy, just logging sets and weights. Before heading to the gym, I described what I wanted. By the time I finished my warmup, the app was built and running on my server.
+*Quick personal apps.* Recently I wanted a simple workout tracker — nothing fancy, just logging sets and weights. Before heading to the gym, I described what I wanted. By the time I finished my warmup, the app was built and running on my server.
 
 I'm by no means a power user. There are plenty of stories of people using it to manage their emails and calendars, do market research, fully develop new app ideas, and any number of other things. I'm not there yet. I just like having a capable assistant that lives on my hardware.
 

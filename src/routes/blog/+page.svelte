@@ -1,17 +1,15 @@
 <script lang="ts">
+	import Seo from '#lib/components/Seo/Seo.svelte';
 	import type { PageData } from './$types';
-	import Image from '$lib/components/Image/Image.svelte';
+	import Image from '#lib/components/Image/Image.svelte';
 
 	export let data: PageData;
 </script>
 
-<svelte:head>
-	<title>Blog | Andrew Kiernan</title>
-	<meta
-		name="description"
-		content="Articles on React, TypeScript, and functional programming by Andrew Kiernan."
-	/>
-</svelte:head>
+<Seo
+	title="Blog | Andrew Kiernan"
+	description="Articles on React, TypeScript, and functional programming by Andrew Kiernan."
+/>
 
 {#each data.posts as post}
 	<div class="grid">

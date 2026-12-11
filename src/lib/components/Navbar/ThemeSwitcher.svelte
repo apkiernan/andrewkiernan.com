@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { fly } from 'svelte/transition';
-	import { browser } from '$app/environment';
-	import LightIcon from '$lib/components/Icons/LightModeIcon.svelte';
-	import DarkIcon from '$lib/components/Icons/DarkModeIcon.svelte';
-	import { theme } from '$lib/theme/themeStore';
+	import { browser } from '$app/env';
+	import LightIcon from '#lib/components/Icons/LightModeIcon.svelte';
+	import DarkIcon from '#lib/components/Icons/DarkModeIcon.svelte';
+	import { theme } from '#lib/theme/themeStore.ts';
 
 	let icon: typeof DarkIcon | typeof LightIcon;
 	$: icon = $theme === 'light' ? LightIcon : DarkIcon;

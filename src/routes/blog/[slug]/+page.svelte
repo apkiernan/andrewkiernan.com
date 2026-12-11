@@ -1,15 +1,17 @@
 <script lang="ts">
-	import Image from '$lib/components/Image/Image.svelte';
+	import Seo from '#lib/components/Seo/Seo.svelte';
+	import Image from '#lib/components/Image/Image.svelte';
 	import type { PageData } from './$types';
 	import './atom.css';
 
 	export let data: PageData;
 </script>
 
-<svelte:head>
-	<title>{data.post.title} | Andrew Kiernan</title>
-	<meta name="description" content={data.post.description} />
-</svelte:head>
+<Seo
+	title={`${data.post.title} | Andrew Kiernan`}
+	description={data.post.description}
+	image={data.post.coverPhoto.url}
+/>
 
 <h1>{data.post.title}</h1>
 <div class="cover-photo-wrapper">

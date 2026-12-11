@@ -1,14 +1,16 @@
 <script lang="ts">
-	import Image from '$lib/components/Image/Image.svelte';
+	import Seo from '#lib/components/Seo/Seo.svelte';
+	import Image from '#lib/components/Image/Image.svelte';
 	import type { PageData } from './$types';
 
 	export let data: PageData;
 </script>
 
-<svelte:head>
-	<title>{data.title} | Andrew Kiernan</title>
-	<meta name="description" content={data.description} />
-</svelte:head>
+<Seo
+	title={`${data.title} | Andrew Kiernan`}
+	description={data.description}
+	image={data.photos[0].url}
+/>
 
 <article class="project">
 	<a class="back-link" href="/projects/">&#8592; All projects</a>

@@ -33,27 +33,27 @@ The short version: AI is a phenomenal force multiplier when there's a competent 
   - Throwaway tooling: one-off scripts, migrations, the small apps I'd never bother to build by hand (tie to the OpenClaw post).
 -->
 
-The pattern across all of these: **I stay the editor, it stays the intern.** Fast, tireless, occasionally brilliant, and never trusted to ship unsupervised. <!-- TODO: a concrete example where you accepted ~70% of the output and the last 30% was the whole job. -->
+The pattern across all of these: *I stay the editor, it stays the intern.* Fast, tireless, occasionally brilliant, and never trusted to ship unsupervised. <!-- TODO: a concrete example where you accepted ~70% of the output and the last 30% was the whole job. -->
 
 ## Where it's genuinely strong
 
 These are the places I reach for it without hesitating:
 
-- **The blank page.** Getting from nothing to a rough first draft of a function, a test file, a config. <!-- TODO: example. -->
-- **Breadth I don't have.** Surface-level fluency in a stack I touch twice a year — enough to be dangerous in the good way, with me checking the details. <!-- TODO: example, e.g. a Rust pattern or an unfamiliar API. -->
-- **Tedium with a clear spec.** Mechanical refactors, renames, boilerplate, "do this same transform 40 times." <!-- TODO: example. -->
-- **Thinking out loud.** Naming things, weighing two approaches, finding the question I should've asked. <!-- TODO: example. -->
+- *The blank page.* Getting from nothing to a rough first draft of a function, a test file, a config. <!-- TODO: example. -->
+- *Breadth I don't have.* Surface-level fluency in a stack I touch twice a year — enough to be dangerous in the good way, with me checking the details. <!-- TODO: example, e.g. a Rust pattern or an unfamiliar API. -->
+- *Tedium with a clear spec.* Mechanical refactors, renames, boilerplate, "do this same transform 40 times." <!-- TODO: example. -->
+- *Thinking out loud.* Naming things, weighing two approaches, finding the question I should've asked. <!-- TODO: example. -->
 
-The common thread: these are tasks where I can **instantly recognize a correct answer**. That's the tell. AI is strong exactly where verification is cheap.
+The common thread: these are tasks where I can *instantly recognize a correct answer*. That's the tell. AI is strong exactly where verification is cheap.
 
 ## Where it falls short
 
 And it's weak exactly where verification is expensive. That's not a coincidence — it's the same line drawn from the other side.
 
-- **Confident wrongness.** It will hand you a plausible, well-formatted, completely wrong answer with the same tone it uses for correct ones. <!-- TODO: a specific time this bit you — the bug that looked right and cost you an hour. -->
-- **No real model of the system.** It doesn't know your codebase's actual constraints, the load-bearing weirdness, the reason that "obvious" refactor is a landmine. <!-- TODO: example of context it couldn't have had. -->
-- **The long tail of judgment.** The 30% that's actually the job — the trade-offs, the "should we even build this," the taste. <!-- TODO: example. -->
-- **It optimizes for plausible, not correct.** It's trained to produce the most likely-looking answer, which is a different target than the right one. Most of the time those overlap. The gap between them is where the expensive mistakes live.
+- *Confident wrongness.* It will hand you a plausible, well-formatted, completely wrong answer with the same tone it uses for correct ones. <!-- TODO: a specific time this bit you — the bug that looked right and cost you an hour. -->
+- *No real model of the system.* It doesn't know your codebase's actual constraints, the load-bearing weirdness, the reason that "obvious" refactor is a landmine. <!-- TODO: example of context it couldn't have had. -->
+- *The long tail of judgment.* The 30% that's actually the job — the trade-offs, the "should we even build this," the taste. <!-- TODO: example. -->
+- *It optimizes for plausible, not correct.* It's trained to produce the most likely-looking answer, which is a different target than the right one. Most of the time those overlap. The gap between them is where the expensive mistakes live.
 
 None of this makes it useless. It makes it an intern, not a senior engineer. The failure mode isn't the tool — it's misjudging which one you're holding.
 

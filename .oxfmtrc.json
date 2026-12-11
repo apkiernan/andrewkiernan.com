@@ -1,6 +1,6 @@
 {
 	"$schema": "./node_modules/oxfmt/configuration_schema.json",
-	"ignorePatterns": [],
+	"ignorePatterns": ["src/posts/**", "src/projects/**"],
 	"useTabs": true,
 	"tabWidth": 2
 }

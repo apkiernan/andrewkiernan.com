@@ -1,26 +1,37 @@
 <script lang="ts">
-	import Email from '$lib/img/social/email.svelte';
-	import Github from '$lib/img/social/github.svelte';
-	import Linkedin from '$lib/img/social/linkedin.svelte';
+	import Seo from '#lib/components/Seo/Seo.svelte';
+	import Email from '#lib/img/social/email.svelte';
+	import Github from '#lib/img/social/github.svelte';
+	import Linkedin from '#lib/img/social/linkedin.svelte';
 </script>
 
-<svelte:head>
-	<title>Contact | Andrew Kiernan</title>
-	<meta
-		name="description"
-		content="Get in touch with Andrew Kiernan about software engineering, product development, writing, or working together."
-	/>
-</svelte:head>
+<Seo
+	title="Contact | Andrew Kiernan"
+	description="Get in touch with Andrew Kiernan about software engineering, product development, writing, or working together."
+/>
 
 <section class="contact-page">
 	<h1>Let's connect</h1>
 	<p class="lead">
-		I'm always up for a conversation about product engineering, architecture, and building better
-		teams. If you want to collaborate, or just talk about what you're working on, reach out.
+		I take on a limited amount of advisory and project work. If you're starting a new product or
+		untangling an existing one, I'd like to hear about it.
 	</p>
-	<p class="availability">
-		I'm also open to occasional advisory work and select side projects. If you have something in
-		mind, tell me about it.
+
+	<ul class="services">
+		<li>
+			<strong>A first version, built end to end.</strong> Web or mobile, from the data model to the
+			deploy. I'm fastest in React, React Native, TypeScript, and Go.
+		</li>
+		<li>
+			<strong>Advisory hours.</strong> A second opinion on architecture, a technical plan, or a
+			codebase you've inherited.
+		</li>
+	</ul>
+
+	<p class="next-step">
+		Email me a few lines about what you're building and where it stands, and I'll tell you if I'm a
+		good fit. If you'd rather just talk shop about product engineering or building teams, that's
+		welcome too.
 	</p>
 
 	<div class="contact-cards">
@@ -80,9 +91,23 @@
 		margin-bottom: var(--space-3);
 	}
 
-	.availability {
+	.services {
+		margin: 0 0 var(--space-3);
+		padding-left: var(--space-3);
 		font-size: var(--text-base);
+		line-height: var(--leading-normal);
 		color: var(--text-secondary);
+	}
+
+	.services strong {
+		color: var(--text-color);
+	}
+
+	.services li {
+		margin-bottom: var(--space-2);
+	}
+
+	.next-step {
 		margin: 0 0 var(--space-8);
 	}
 
@@ -142,6 +167,10 @@
 	}
 
 	@media screen and (min-width: 768px) {
+		.services {
+			font-size: var(--text-lg);
+		}
+
 		.card-icon {
 			width: 56px;
 			height: 56px;

@@ -15,7 +15,7 @@ This pairs with and links back to the earlier fp-ts post.
 
 A few years ago I was the person on the team pushing functional programming in TypeScript. I wrote a whole post about [a footgun I kept hitting with fp-ts `Task`s](/blog/remembering-your-fp-ts-task-with-async-await/) — which, in hindsight, was an early sign. When a library makes it _that_ easy to silently forget to run your own code, that's data.
 
-These days I reach for heavy FP machinery far less. This isn't a recantation. Functional patterns made my code better, and I still use them every day. It's a post about **dosage** — where functional TypeScript clearly earns its keep in a React project, and where it quietly costs more than it pays.
+These days I reach for heavy FP machinery far less. This isn't a recantation. Functional patterns made my code better, and I still use them every day. It's a post about *dosage* — where functional TypeScript clearly earns its keep in a React project, and where it quietly costs more than it pays.
 
 ## What pulled me in (and still does)
 
@@ -29,29 +29,29 @@ These days I reach for heavy FP machinery far less. This isn't a recantation. Fu
 
 These are the patterns I kept:
 
-- **Errors as values at the boundaries.** `Either`/`Result` where things actually fail — API calls, parsing, validation — instead of exceptions thrown three layers down. <!-- TODO: tiny before/after. -->
-- **Parsing, not validating.** Narrowing untrusted input into trustworthy types at the edge of the system. <!-- TODO: example, e.g. an API response → domain type. -->
-- **Plain immutable data transformation.** `map`/`filter`/`reduce` and pure helpers — the parts of FP that are just _good code_. <!-- TODO: example. -->
+- *Errors as values at the boundaries.* `Either`/`Result` where things actually fail — API calls, parsing, validation — instead of exceptions thrown three layers down. <!-- TODO: tiny before/after. -->
+- *Parsing, not validating.* Narrowing untrusted input into trustworthy types at the edge of the system. <!-- TODO: example, e.g. an API response → domain type. -->
+- *Plain immutable data transformation.* `map`/`filter`/`reduce` and pure helpers — the parts of FP that are just _good code_. <!-- TODO: example. -->
 
 ## Where it cost more than it paid
 
 This is the part I'd have argued with my past self about:
 
-- **The onboarding tax.** <!-- TODO: a teammate (or future-you) staring at a `ReaderTaskEither` stack. The codebase became a dialect only a few people spoke. -->
-- **`pipe()` soup.** <!-- TODO: the point where a pipeline got harder to read than the imperative version it replaced. -->
-- **Fighting React's grain.** React's model is effects, hooks, and mutation-at-the-edges. <!-- TODO: where the functional core met `useEffect`/`useState` and the seams got ugly. -->
-- **The Task footgun.** The very [bug I wrote about earlier](/blog/remembering-your-fp-ts-task-with-async-await/) — a whole class of "I built the computation but never ran it" mistakes that a more direct style just doesn't have.
-- **Debuggability.** <!-- TODO: stack traces through combinators vs. a plain async function you can step through. -->
+- *The onboarding tax.* <!-- TODO: a teammate (or future-you) staring at a `ReaderTaskEither` stack. The codebase became a dialect only a few people spoke. -->
+- *`pipe()` soup.* <!-- TODO: the point where a pipeline got harder to read than the imperative version it replaced. -->
+- *Fighting React's grain.* React's model is effects, hooks, and mutation-at-the-edges. <!-- TODO: where the functional core met `useEffect`/`useState` and the seams got ugly. -->
+- *The Task footgun.* The very [bug I wrote about earlier](/blog/remembering-your-fp-ts-task-with-async-await/) — a whole class of "I built the computation but never ran it" mistakes that a more direct style just doesn't have.
+- *Debuggability.* <!-- TODO: stack traces through combinators vs. a plain async function you can step through. -->
 
 ## The dosage I landed on
 
 <!-- TODO: the prescription. Rough cut: -->
 
-- **Keep:** immutability, pure functions, `Option`/`Either` (or a small `Result`) at system boundaries.
-- **Drop:** the heavy machinery — do-notation, deep `ReaderTaskEither` stacks, point-free everything.
-- **Default:** plain `async/await` and ordinary functions in the React layer; save the functional core for the data and the edges.
+- *Keep:* immutability, pure functions, `Option`/`Either` (or a small `Result`) at system boundaries.
+- *Drop:* the heavy machinery — do-notation, deep `ReaderTaskEither` stacks, point-free everything.
+- *Default:* plain `async/await` and ordinary functions in the React layer; save the functional core for the data and the edges.
 
-The rule of thumb: **use FP where it removes a category of bug, not where it signals sophistication.**
+The rule of thumb: *use FP where it removes a category of bug, not where it signals sophistication.*
 
 ## A before / after
 

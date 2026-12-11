@@ -1,6 +1,6 @@
 <script lang="ts">
-	import Linkedin from '$lib/img/social/linkedin.svelte';
-	import Email from '$lib/img/social/email.svelte';
+	import Linkedin from '#lib/img/social/linkedin.svelte';
+	import Email from '#lib/img/social/email.svelte';
 
 	const date = new Date().getFullYear();
 </script>

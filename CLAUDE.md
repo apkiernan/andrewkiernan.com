@@ -1,10 +1,8 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
-
 ## Project Overview
 
-This is Andrew Kiernan's personal website built with SvelteKit, featuring a blog, projects showcase, and contact page. The site is statically generated and deployed to Netlify.
+Personal website built with SvelteKit, featuring a blog, projects showcase, and contact page. The site is statically generated and deployed to Netlify.
 
 ## Technology Stack
 
@@ -28,8 +26,8 @@ pnpm build            # Build for production
 # Code Quality
 pnpm ts            # Type-check with svelte-check
 pnpm ts:watch      # Type-check in watch mode
-pnpm lint             # Run prettier and eslint checks
-pnpm fmt           # Format code with prettier
+pnpm lint             # Run oxlint
+pnpm fmt           # Format code with oxfmt
 
 # Preview
 pnpm preview          # Preview production build
@@ -63,6 +61,7 @@ pnpm preview          # Preview production build
 - Cover photos are processed server-side to generate blur placeholders
 - `transformImage` function (`src/lib/transformImage.ts:5`) uses Jimp to create blurred base64 versions
 - This happens during the build/server load phase for better UX
+- Project screenshots in `static/projects` are JPEG, at most 1600px wide. Jimp cannot decode WebP, so don't convert them
 
 ### Theme System
 
@@ -80,7 +79,8 @@ src/lib/components/
 ├── Footer/          # Site footer with nav, social links, copyright, soft availability line
 ├── Icons/           # SVG icon components (theme icons, logos)
 ├── Image/           # Image component with blur placeholder
-└── Navbar/          # Navigation with mobile hamburger menu and theme switcher
+├── Navbar/          # Navigation with mobile hamburger menu and theme switcher
+└── Seo/             # Page title, description, and Open Graph tags (every page renders one)
 ```
 
 ### Data Architecture
@@ -103,31 +103,35 @@ src/lib/components/
 - Server load functions fetch content at build time
 - Pages: `/` (engineer-focused home), `/blog`, `/blog/[slug]`, `/projects`, `/contact`
 - Homepage (`src/routes/+page.svelte`): hero → selected work → about → contact CTA
-- Site positions Andrew as a staff engineer; a soft "open to side work" signal lives only in the footer and on the contact page (not a consultant pitch)
+- Site positions Andrew as a staff engineer; the "open to side work" signal lives only in the footer and on the contact page, which says what kind of work (not a consultant pitch)
 
 ## MDsveX Configuration
 
-- Extensions: `.md` files are processed (`svelte.config.js:7`)
+- mdsvex 1.x is a Vite plugin: `mdsvex(...)` comes before `sveltekit(...)` in `vite.config.ts` (SvelteKit 3 has no `svelte.config.js`)
+- Extensions: `.md` files are processed
 - Markdown files can import and use Svelte components
-- Configured in `svelte.config.js:6` with vitePreprocess
+- Posts and projects are written in mdsvex's own dialect, not CommonMark: `*bold*` and `_em_` (`**bold**` renders as nested `<strong>`)
+- `src/posts` and `src/projects` are excluded from oxfmt and prettier, because a CommonMark formatter rewrites `*bold*` to `_bold_` (italic)
+- Code blocks are highlighted with `.tok.*` classes, themed in `src/routes/blog/[slug]/atom.css`
 
 ## Deployment
 
-- Netlify adapter configured in `svelte.config.js:15`
+- Netlify adapter configured in `vite.config.ts`
 - Build command: `pnpm build` (defined in `netlify.toml:2`)
 - Publish directory: `build` (defined in `netlify.toml:3`)
+- Node is pinned to 24 via `NODE_VERSION` in `netlify.toml` (SvelteKit 3 needs 22.17+)
 - Edge functions and split mode are disabled
 
 ## Path Aliases
 
-- `$lib` → `src/lib`
-- Additional aliases handled by SvelteKit's default configuration
+- `#lib` → `src/lib`, via `imports` in `package.json` (SvelteKit 3 removed `$lib`)
+- `.ts` imports need the extension (`#lib/projects.ts`); `.svelte` imports already have one
 
 ## TypeScript Configuration
 
 - Strict mode enabled
-- Extends `.svelte-kit/tsconfig.json` for auto-generated types
-- Path aliases configured via SvelteKit, not tsconfig.json
+- Extends `$app/tsconfig` (generated into `node_modules/$app` by `svelte-kit sync`)
+- `typescript` is 6.x (needed by SvelteKit and svelte-check); `@typescript/native` is an alias for TypeScript 7 and is what `pnpm ts` type-checks with (`svelte-check --tsgo`)
 
 ## Design System
 

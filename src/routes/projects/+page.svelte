@@ -1,17 +1,15 @@
 <script lang="ts">
-	import ProjectCard from '$lib/components/ProjectCard/ProjectCard.svelte';
+	import Seo from '#lib/components/Seo/Seo.svelte';
+	import ProjectCard from '#lib/components/ProjectCard/ProjectCard.svelte';
 	import type { PageData } from './$types';
 
 	export let data: PageData;
 </script>
 
-<svelte:head>
-	<title>Projects | Andrew Kiernan</title>
-	<meta
-		name="description"
-		content="Software projects built by Andrew Kiernan, including a Magic: The Gathering collection tracker, a movie-bracket web app, and a self-hosted comic reader."
-	/>
-</svelte:head>
+<Seo
+	title="Projects | Andrew Kiernan"
+	description="Software projects built by Andrew Kiernan, including a Magic: The Gathering collection tracker, a movie-bracket web app, and a self-hosted comic reader."
+/>
 
 <section class="projects-page">
 	<header class="page-header">

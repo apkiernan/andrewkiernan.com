@@ -1,5 +1,5 @@
-import { dev } from "$app/environment";
-import { transformImage } from "$lib/transformImage";
+import { dev } from "$app/env";
+import { transformImage } from "#lib/transformImage.ts";
 import type { PageServerLoad } from "./$types";
 
 export type GlobResult = {

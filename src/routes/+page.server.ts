@@ -1,6 +1,6 @@
 import type { PageServerLoad } from "./$types";
-import { transformImage } from "$lib/transformImage";
-import { projects, toCard } from "$lib/projects";
+import { transformImage } from "#lib/transformImage.ts";
+import { projects, toCard } from "#lib/projects.ts";
 
 export const load: PageServerLoad = async ({ fetch }) => {
 	const data = await getData(fetch);
