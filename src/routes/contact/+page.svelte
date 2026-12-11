@@ -20,7 +20,8 @@
 	<ul class="services">
 		<li>
 			<strong>A first version, built end to end.</strong> Web or mobile, from the data model to the
-			deploy. I'm fastest in React, React Native, TypeScript, and Go.
+			deploy. I'm fastest in React, React Native, TypeScript, and Go. I did this for
+			<a href="/projects/bindl/">bindl</a>.
 		</li>
 		<li>
 			<strong>Advisory hours.</strong> A second opinion on architecture, a technical plan, or a

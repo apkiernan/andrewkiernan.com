@@ -5,6 +5,21 @@
 	import ProjectCard from '#lib/components/ProjectCard/ProjectCard.svelte';
 
 	export let data: PageData;
+
+	const experience: { company: string; role: string; years: string; href?: string }[] = [
+		{ company: 'Medely', role: 'Staff Front End Software Engineer', years: '2026–present' },
+		{ company: 'Alopex', role: 'Principal Software Engineer', years: '2025–2026' },
+		{
+			company: 'bindl',
+			role: 'Lead Developer (contract)',
+			years: '2024–2025',
+			href: '/projects/bindl/',
+		},
+		{ company: 'Klaviyo', role: 'Senior Software Engineer', years: '2024–2025' },
+		{ company: 'ConnectRN', role: 'Senior Software Engineer', years: '2022–2024' },
+		{ company: 'Swell', role: 'Full Stack Software Engineer', years: '2021' },
+		{ company: 'Salsify', role: 'Software Engineer II', years: '2019–2021' },
+	];
 </script>
 
 <Seo
@@ -47,6 +62,17 @@
 		I've spent more than 11 years building production applications at startups and established
 		companies. I like messy problems, and I like mentoring the engineers I work with.
 	</p>
+	<ul class="experience">
+		{#each experience as job}
+			<li>
+				<span class="exp-company">
+					{#if job.href}<a href={job.href}>{job.company}</a>{:else}{job.company}{/if}
+				</span>
+				<span class="exp-role">{job.role}</span>
+				<span class="exp-years">{job.years}</span>
+			</li>
+		{/each}
+	</ul>
 	<div class="cta-group" style="margin-top: var(--space-4); justify-content: center;">
 		<a
 			href="https://linkedin.com/in/apkiernan"
@@ -54,7 +80,7 @@
 			rel="noopener noreferrer"
 			class="btn btn-ghost"
 		>
-			View Experience →
+			More on LinkedIn →
 		</a>
 	</div>
 </section>
@@ -170,6 +196,48 @@
 		margin-right: calc(-1 * var(--space-4));
 		padding-left: var(--space-4);
 		padding-right: var(--space-4);
+	}
+
+	.experience {
+		list-style: none;
+		max-width: 560px;
+		margin: var(--space-6) auto 0;
+		padding: 0;
+		text-align: left;
+	}
+
+	.experience li {
+		display: grid;
+		grid-template-columns: 1fr auto;
+		column-gap: var(--space-3);
+		padding: var(--space-2) 0;
+		border-bottom: 1px solid var(--color-neutral-300);
+	}
+
+	.exp-company {
+		font-weight: 600;
+		color: var(--text-color);
+	}
+
+	.exp-company a {
+		color: var(--link-color);
+	}
+
+	.exp-role,
+	.exp-years {
+		font-size: var(--text-sm);
+		color: var(--text-secondary);
+	}
+
+	.exp-role {
+		grid-column: 1;
+	}
+
+	.exp-years {
+		grid-column: 2;
+		grid-row: 1 / span 2;
+		align-self: center;
+		font-variant-numeric: tabular-nums;
 	}
 
 	/* Selected Work Section */
