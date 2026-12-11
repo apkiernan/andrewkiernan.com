@@ -20,8 +20,8 @@
 		<span class="overline">Staff Software Engineer</span>
 		<h1 class="hero-headline">I build things for the web.</h1>
 		<p class="hero-subhead lead">
-			I like shipping product people use and keeping the systems behind it maintainable. Most of my
-			work is in React, TypeScript, and Go.
+			I like shipping products people use and keeping the systems behind it maintainable. Most of my
+			work is in React, React Native, TypeScript, and Go.
 		</p>
 
 		<div class="cta-group">
