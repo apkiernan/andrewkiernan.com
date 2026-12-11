@@ -1,70 +1,288 @@
+/* Import Inter font for professional look */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
 *,
 *::before,
 *::after {
 	box-sizing: border-box;
 }
 
-.theme-dark {
-	--primary-color: #729FE3;
-	--background-color: #282c35;
-	--text-color: #fff;
-	--link-color: #729FE3;
-	--code-color: #ff7ba4;
+:root {
+	/* Typography */
+	--font-heading: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+	--font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+	--font-mono: "JetBrains Mono", "Fira Code", "Consolas", monospace;
+
+	/* Type Scale (1.250 - Major Third) */
+	--text-xs: 0.64rem; /* 10.24px */
+	--text-sm: 0.8rem; /* 12.8px */
+	--text-base: 1rem; /* 16px */
+	--text-lg: 1.25rem; /* 20px */
+	--text-xl: 1.563rem; /* 25px */
+	--text-2xl: 1.953rem; /* 31.25px */
+	--text-3xl: 2.441rem; /* 39px */
+	--text-4xl: 3.052rem; /* 48.8px */
+
+	/* Line Heights */
+	--leading-tight: 1.2;
+	--leading-normal: 1.5;
+	--leading-relaxed: 1.75;
+
+	/* Letter Spacing */
+	--tracking-tight: -0.02em;
+	--tracking-normal: 0;
+	--tracking-wide: 0.02em;
+
+	/* Spacing (8px base grid) */
+	--space-1: 0.5rem; /* 8px */
+	--space-2: 1rem; /* 16px */
+	--space-3: 1.5rem; /* 24px */
+	--space-4: 2rem; /* 32px */
+	--space-5: 2.5rem; /* 40px */
+	--space-6: 3rem; /* 48px */
+	--space-8: 4rem; /* 64px */
+	--space-10: 5rem; /* 80px */
+	--space-12: 6rem; /* 96px */
+	--space-16: 8rem; /* 128px */
+
+	/* Container Widths */
+	--container-sm: 640px;
+	--container-md: 768px;
+	--container-lg: 1024px;
+	--container-xl: 1280px;
+	--container-2xl: 1400px;
 }
+
 .theme-light {
-	--primary-color: #08234F;
-	--background-color: #fafafa;
-	--text-color: #333;
-	--link-color: #08234F;
+	/* Quiet technical palette */
+	--color-primary-700: #2f5fa8;
+	--color-primary-500: #4479cb;
+	--color-primary-300: #7098dc;
+	--color-primary-100: #dfe9f8;
+
+	--color-accent-600: #3569bb;
+	--color-accent-500: #4479cb;
+	--color-accent-400: #7098dc;
+
+	/* Success - Results, Growth */
+	--color-success-600: #00875a;
+	--color-success-500: #00a86b;
+	--color-success-100: #e3fcef;
+
+	/* Neutral - Professional Grays */
+	--color-neutral-900: #151c26;
+	--color-neutral-700: #3a4654;
+	--color-neutral-500: #667383;
+	--color-neutral-300: #c8d1dc;
+	--color-neutral-100: #eef2f7;
+	--color-neutral-50: #f7f9fc;
+
+	/* Semantic Colors */
+	--background-color: #f7f9fc;
+	--background-secondary: #eef2f7;
+	--text-color: var(--color-neutral-900);
+	--text-secondary: var(--color-neutral-700);
+	--text-tertiary: var(--color-neutral-500);
+	--primary-color: var(--color-primary-500);
+	--link-color: var(--color-primary-700);
 	--code-color: #d5057a;
 }
+
+.theme-dark {
+	/* Quiet technical palette */
+	--color-primary-700: #78a1de;
+	--color-primary-500: #4a7fd1;
+	--color-primary-300: #9ebaea;
+	--color-primary-100: #233a5a;
+
+	--color-accent-600: #3a6fc2;
+	--color-accent-500: #4a7fd1;
+	--color-accent-400: #78a1de;
+
+	--color-success-600: #5ca678;
+	--color-success-500: #74b98f;
+	--color-success-100: #1f3027;
+
+	--color-neutral-50: #0f141b;
+	--color-neutral-100: #151c24;
+	--color-neutral-300: #2b3745;
+	--color-neutral-500: #8a95a3;
+	--color-neutral-700: #c0cad5;
+	--color-neutral-900: #e6ecf2;
+
+	/* Semantic Colors */
+	--background-color: #0f141b;
+	--background-secondary: #151c24;
+	--text-color: #e6ecf2;
+	--text-secondary: #c0cad5;
+	--text-tertiary: #8a95a3;
+	--primary-color: var(--color-primary-500);
+	--link-color: var(--color-primary-300);
+	--code-color: #f1b2c7;
+}
+
 html {
 	font-size: 16px;
-	font-family: 'Poppins', sans-serif;
+	font-family: var(--font-body);
 }
+
 body {
-	background: var(--background-color);
+	background:
+		radial-gradient(1000px 500px at 85% -10%, rgba(74, 127, 209, 0.16), transparent 60%),
+		var(--background-color);
 	color: var(--text-color);
 	margin: 0;
+	line-height: var(--leading-normal);
+}
+
+/* Typography */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	font-family: var(--font-heading);
+	font-weight: 600;
+	line-height: var(--leading-tight);
+	margin-top: 0;
+	color: var(--text-color);
+}
+
+h1 {
+	font-size: var(--text-3xl);
+	font-weight: 700;
+}
+
+h2 {
+	font-size: var(--text-2xl);
+}
+
+h3 {
+	font-size: var(--text-xl);
 }
 
 p {
-	font-size: 1rem;
-	
+	font-size: var(--text-base);
+	line-height: var(--leading-normal);
+	color: var(--text-secondary);
+	margin-top: 0;
 }
 
 a {
 	color: var(--link-color);
+	text-decoration: none;
+	transition: color 0.2s ease;
+}
+
+a:hover {
+	color: var(--color-primary-300);
 }
 
 img {
 	max-width: 100%;
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6,
-p {
-	margin-top: 0;
-}
-
-h2 {
-	font-size: 1.5rem;
-}
-
 code {
+	font-family: var(--font-mono);
 	color: var(--code-color);
+	font-size: 0.9em;
+	background: var(--color-neutral-100);
+	padding: 0.2em 0.4em;
+	border-radius: 4px;
 }
 
-@media screen and (min-width: 500px) {
-	p {
-		font-size: 1.25rem;
+/* Utility Classes */
+.overline {
+	font-size: var(--text-sm);
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: var(--tracking-wide);
+	color: var(--color-primary-500);
+	margin-bottom: var(--space-2);
+	display: block;
+}
+
+.lead {
+	font-size: var(--text-lg);
+	line-height: var(--leading-relaxed);
+	color: var(--text-secondary);
+}
+
+/* Button Styles */
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	font-weight: 600;
+	font-size: var(--text-base);
+	line-height: 1;
+	text-decoration: none;
+	border: 2px solid transparent;
+	border-radius: 6px;
+	padding: 1rem 2rem;
+	cursor: pointer;
+	transition:
+		background 0.2s ease,
+		border-color 0.2s ease,
+		color 0.2s ease,
+		transform 0.2s ease;
+	white-space: nowrap;
+	font-family: var(--font-body);
+}
+
+.btn-primary {
+	background: var(--color-accent-500);
+	color: #ffffff;
+}
+
+.btn-primary:hover {
+	background: var(--color-accent-600);
+	transform: translateY(-1px);
+	color: #ffffff;
+}
+
+.btn-primary:active {
+	transform: translateY(0);
+}
+
+.btn-secondary {
+	background: transparent;
+	color: var(--text-color);
+	border-color: var(--color-primary-500);
+}
+
+.theme-dark .btn-secondary {
+	color: var(--text-color);
+}
+
+.btn-secondary:hover {
+	background: var(--color-primary-100);
+	border-color: var(--color-primary-700);
+}
+
+.btn-ghost {
+	background: transparent;
+	color: var(--color-primary-500);
+	padding: 0.75rem 1.5rem;
+}
+
+.btn-ghost:hover {
+	background: var(--color-primary-100);
+}
+
+/* Responsive Typography */
+@media screen and (min-width: 768px) {
+	h1 {
+		font-size: var(--text-4xl);
 	}
 
 	h2 {
-		font-size: 2rem;
+		font-size: var(--text-3xl);
+	}
+
+	p {
+		font-size: var(--text-lg);
 	}
 }

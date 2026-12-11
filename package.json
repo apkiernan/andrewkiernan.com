@@ -2,34 +2,35 @@
 	"name": "andrewkiernan.com",
 	"version": "0.0.1",
 	"private": true,
+	"type": "module",
+	"imports": {
+		"#lib": "./src/lib",
+		"#lib/*": "./src/lib/*"
+	},
 	"scripts": {
 		"dev": "vite dev",
 		"build": "vite build",
 		"preview": "vite preview",
-		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
-		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
+		"ts": "svelte-kit sync && svelte-check --tsgo --tsconfig ./tsconfig.json",
+		"ts:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
 		"lint": "oxlint .",
-		"format": "prettier --plugin-search-dir . --write ."
+		"fmt": "oxfmt . --write"
 	},
 	"devDependencies": {
-		"@sveltejs/adapter-netlify": "^5.2.4",
-		"@sveltejs/adapter-static": "^3.0.10",
-		"@sveltejs/kit": "^2.50.1",
-		"@sveltejs/vite-plugin-svelte": "^3.1.2",
-		"@types/node": "^20.19.19",
-		"mdsvex": "^0.11.2",
-		"oxlint": "^1.42.0",
-		"prettier": "^3.8.1",
-		"prettier-plugin-svelte": "^3.4.1",
-		"svelte": "^4.2.20",
-		"svelte-check": "^3.8.6",
-		"tslib": "^2.8.1",
-		"typescript": "^5.9.3",
-		"vite": "^5.4.21"
-	},
-	"type": "module",
-	"dependencies": {
-		"jimp": "^0.22.12",
-		"marked": "^11.2.0"
+		"@sveltejs/adapter-netlify": "^7.1.1",
+		"@sveltejs/kit": "^3.5.2",
+		"@sveltejs/vite-plugin-svelte": "^7.3.3",
+		"@types/node": "^26.6.12",
+		"@typescript/native": "npm:typescript@^7.0.2",
+		"jimp": "^2.3.0",
+		"mdsvex": "^1.2.0",
+		"oxfmt": "^0.82.0",
+		"oxlint": "^1.97.0",
+		"prettier": "^3.10.2",
+		"prettier-plugin-svelte": "^4.2.0",
+		"svelte": "^5.60.2",
+		"svelte-check": "^4.7.9",
+		"typescript": "^6.0.3",
+		"vite": "^8.4.2"
 	}
 }

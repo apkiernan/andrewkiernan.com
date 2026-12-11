@@ -5,24 +5,24 @@
 }
 
 .theme-dark {
-	--primary-color: #729FE3;
+	--primary-color: #729fe3;
 	--background-color: #282c35;
 	--text-color: #fff;
-	--link-color: #729FE3;
+	--link-color: #729fe3;
 	--code-color: #ff7ba4;
 }
 
 .theme-light {
-	--primary-color: #08234F;
+	--primary-color: #08234f;
 	--background-color: #fafafa;
 	--text-color: #333;
-	--link-color: #08234F;
+	--link-color: #08234f;
 	--code-color: #d5057a;
 }
 
 html {
 	font-size: 16px;
-	font-family: 'Poppins', sans-serif;
+	font-family: "Poppins", sans-serif;
 }
 
 body {
@@ -32,7 +32,6 @@ body {
 }
 p {
 	font-size: 1rem;
-	
 }
 
 a {
