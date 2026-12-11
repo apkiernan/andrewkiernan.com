@@ -93,7 +93,7 @@
 
 	.site-theme-toggle {
 		flex: 1;
-		margin-left: var(--space-3);
+		margin-left: var(--space-1);
 	}
 
 	.brand-link {

@@ -54,9 +54,10 @@
 		position: absolute;
 	}
 
+	/* The container stays 3rem as the tap target; the glyph is smaller than the logo. */
 	.switch-container :global(svg) {
-		height: 3rem;
-		width: 3rem;
+		height: 1.5rem;
+		width: 1.5rem;
 		fill: var(--text-color);
 	}
 </style>

@@ -4,7 +4,7 @@
 	version="1.1"
 	x="0px"
 	y="0px"
-	viewBox="0 0 24 30"
+	viewBox="0 0 24 24"
 	style="enable-background:new 0 0 24 24;"
 	xml:space="preserve"
 >
